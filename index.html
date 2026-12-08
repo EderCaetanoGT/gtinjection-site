@@ -1,274 +1,329 @@
 <!DOCTYPE html>
 <!--
   =====================================================================
-  GT INJECTION — site institucional (gtinjection.com.br)
+  GT INJECTION — site institucional (gtinjection.com.br)  — versão 2
   ---------------------------------------------------------------------
   Estrutura dos arquivos:
-    index.html          -> esta página (todo o conteúdo do site)
-    css/estilo.css      -> cores, fontes, layout e responsivo (celular)
-    js/idioma.js        -> textos em português, inglês e espanhol
-    js/downloads.js     -> LISTA DE DOWNLOADS (editar aqui a cada versão nova)
-    js/mapa3d.js        -> animação do mapa de injeção 3D da abertura
-    js/site.js          -> monta a lista de downloads e o menu do celular
-    downloads/          -> pasta onde ficam os arquivos para baixar
+    index.html               -> esta página (todo o conteúdo)
+    css/estilo.css           -> cores, fontes, layout e celular
+    js/idioma.js             -> textos em português, inglês e espanhol
+    js/downloads.js          -> LISTA DE DOWNLOADS (editar a cada versão nova)
+    js/site.js               -> menu, downloads, tela animada da ECU, tabela
+    img/logo-gtinjection.png -> logo da empresa (arquivo original)
+    img/icone-gtinjection.png-> ícone da aba do navegador (recorte do GT)
+    downloads/               -> arquivos para baixar
 
-  Os textos desta página estão em português. Cada texto que muda de
-  idioma tem o atributo data-i18n="chave"; a tradução de cada chave
-  fica em js/idioma.js.
+  Textos que mudam de idioma têm o atributo data-i18n="chave";
+  as traduções ficam em js/idioma.js.
   =====================================================================
 -->
 <html lang="pt-BR">
 <head>
   <meta charset="utf-8">
-  <!-- Faz o site se ajustar à largura do celular -->
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>GT Injection — Injeção eletrônica programável</title>
-  <!-- Descrição que aparece no Google abaixo do título -->
   <meta name="description" content="GT Injection: ECU de injeção eletrônica programável de 68 pinos e o software GTmanager. Downloads de firmware, software e manuais.">
-  <meta name="theme-color" content="#13202A">
+  <meta name="theme-color" content="#0B0C0E">
+  <!-- Ícone da aba do navegador -->
+  <link rel="icon" type="image/png" href="img/icone-gtinjection.png">
 
-  <!-- Fonte Saira (Google Fonts): uma família só, usada em larguras
-       diferentes — condensada nos títulos, normal no texto corrido.
-       Se a fonte não carregar, o CSS usa uma fonte do sistema. -->
+  <!-- Fontes (Google Fonts):
+       Barlow Condensed itálico = títulos com cara de pista
+       Barlow = textos corridos -->
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Saira+Extra+Condensed:wght@500;700;800&family=Saira:wght@400;500;600&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:ital,wght@0,600;0,700;1,700;1,800&family=Barlow:wght@400;500;600&display=swap" rel="stylesheet">
 
   <link rel="stylesheet" href="css/estilo.css">
 </head>
 <body>
 
-  <!-- Link escondido para quem navega pelo teclado pular direto ao conteúdo -->
   <a class="pular" href="#conteudo" data-i18n="pular">Pular para o conteúdo</a>
 
-  <!-- ================= CABEÇALHO (fica fixo no topo) ================= -->
+  <!-- ================= FAIXA VERMELHA DE AVISO (topo) =================
+       Bom para anunciar novidades. Para trocar o texto, edite a chave
+       "aviso" no js/idioma.js. Para tirar a faixa, apague este bloco. -->
+  <div class="aviso">
+    <a href="#downloads" data-i18n="aviso">Novo firmware disponível para a ECU 68 pinos — baixe na área de downloads</a>
+  </div>
+
+  <!-- ================= CABEÇALHO PRETO (fixo ao rolar) ================= -->
   <header class="topo">
-    <a class="marca" href="#inicio" aria-label="GT Injection — início">
-      <span class="marca-gt">GT</span><span class="marca-nome">injection</span>
-    </a>
+    <div class="topo-dentro">
+      <a class="marca" href="#inicio">
+        <img src="img/logo-gtinjection.png" alt="GT injection" width="173" height="36">
+      </a>
 
-    <!-- Botão do menu: só aparece no celular -->
-    <button class="botao-menu" aria-expanded="false" aria-controls="menu" data-i18n-aria="abrirMenu" aria-label="Abrir menu">
-      <span></span><span></span>
-    </button>
+      <button class="botao-menu" aria-expanded="false" aria-controls="menu" data-i18n-aria="abrirMenu" aria-label="Abrir menu">
+        <span></span><span></span><span></span>
+      </button>
 
-    <nav id="menu" class="menu" aria-label="Principal">
-      <a href="#produtos" data-i18n="menuProdutos">Produtos</a>
-      <a href="#downloads" data-i18n="menuDownloads">Downloads</a>
-      <a href="#onde-comprar" data-i18n="menuComprar">Onde comprar</a>
-      <a href="#suporte" data-i18n="menuSuporte">Suporte</a>
+      <nav id="menu" class="menu" aria-label="Principal">
+        <a href="#produtos" data-i18n="menuProdutos">Produtos</a>
+        <a href="#downloads" data-i18n="menuDownloads">Downloads</a>
+        <a href="#onde-comprar" data-i18n="menuComprar">Onde comprar</a>
+        <a href="#suporte" data-i18n="menuSuporte">Suporte</a>
 
-      <!-- Troca de idioma: o js/idioma.js lê o data-lang do botão -->
-      <div class="idiomas" role="group" aria-label="Idioma / Language / Idioma">
-        <button data-lang="pt" aria-pressed="true">PT</button>
-        <button data-lang="en" aria-pressed="false">EN</button>
-        <button data-lang="es" aria-pressed="false">ES</button>
-      </div>
-    </nav>
+        <!-- Bandeiras para trocar o idioma (desenhadas em SVG, bem leves) -->
+        <div class="idiomas" role="group" aria-label="Idioma / Language / Idioma">
+          <button data-lang="pt" aria-pressed="true" title="Português">
+            <svg viewBox="0 0 28 20" aria-hidden="true"><rect width="28" height="20" fill="#009C3B"/><path d="M14 3 25 10 14 17 3 10Z" fill="#FFDF00"/><circle cx="14" cy="10" r="4.2" fill="#002776"/></svg>
+            <span class="sr">Português</span>
+          </button>
+          <button data-lang="en" aria-pressed="false" title="English">
+            <svg viewBox="0 0 28 20" aria-hidden="true"><rect width="28" height="20" fill="#fff"/><g fill="#B22234"><rect y="0" width="28" height="2"/><rect y="4" width="28" height="2"/><rect y="8" width="28" height="2"/><rect y="12" width="28" height="2"/><rect y="16" width="28" height="2"/></g><rect width="12" height="10" fill="#3C3B6E"/></svg>
+            <span class="sr">English</span>
+          </button>
+          <button data-lang="es" aria-pressed="false" title="Español">
+            <svg viewBox="0 0 28 20" aria-hidden="true"><rect width="28" height="20" fill="#AA151B"/><rect y="5" width="28" height="10" fill="#F1BF00"/></svg>
+            <span class="sr">Español</span>
+          </button>
+        </div>
+      </nav>
+    </div>
   </header>
 
   <main id="conteudo">
 
-    <!-- ================= ABERTURA: mapa de injeção 3D ao vivo =================
-         O canvas desenha um mapa de injeção (rotação x carga) girando, com um
-         ponto que percorre o mapa como se o motor estivesse funcionando.
-         Os números ao lado (rpm, kPa, ms) são atualizados pelo js/mapa3d.js. -->
-    <section id="inicio" class="abertura">
-      <canvas id="mapa3d" aria-hidden="true"></canvas>
+    <!-- ================= BANNER PRINCIPAL =================
+         Fundo escuro com brilho vermelho e faíscas (desenhadas pelo site.js).
+         À direita, a ilustração da ECU com a tela animada.
+         QUANDO TIVER A FOTO DA ECU: troque o bloco <div class="ecu"> por
+         <img src="img/ecu.png" alt="ECU GT Injection 68 pinos" class="ecu-foto"> -->
+    <section id="inicio" class="banner">
+      <canvas id="faiscas" aria-hidden="true"></canvas>
 
-      <div class="abertura-texto">
-        <h1 data-i18n="titulo">Cada ponto do mapa, sob o seu controle.</h1>
-        <p class="abertura-sub" data-i18n="subtitulo">
-          ECU de injeção programável com ajuste em tempo real, com o motor funcionando.
-          Projetada e fabricada no Brasil pela GT Injection.
-        </p>
-        <div class="acoes">
-          <a class="botao botao-principal" href="#produtos" data-i18n="verEcu">Conhecer a ECU</a>
-          <a class="botao botao-linha" href="#downloads" data-i18n="irDownloads">Baixar GTmanager e firmware</a>
+      <div class="banner-dentro">
+        <div class="banner-texto">
+          <p class="banner-linha" data-i18n="bannerLinha">ECU 68 pinos</p>
+          <h1>
+            <span data-i18n="bannerT1">Injeção eletrônica</span>
+            <span class="vermelho" data-i18n="bannerT2">programável</span>
+          </h1>
+          <p class="banner-sub" data-i18n="bannerSub">Ajuste completo em tempo real, com o motor funcionando. Projetada e fabricada no Brasil.</p>
+          <div class="acoes">
+            <a class="botao botao-vermelho" href="#produtos" data-i18n="verEcu">Conhecer a ECU</a>
+            <a class="botao botao-contorno" href="#downloads" data-i18n="irDownloads">Downloads</a>
+          </div>
         </div>
+
+        <!-- Ilustração da ECU: corpo preto + tela com mostradores animados -->
+        <div class="banner-produto">
+          <div class="ecu" role="img" data-i18n-aria="ecuAria" aria-label="Ilustração da ECU GT Injection com a tela ligada">
+            <div class="ecu-tela">
+              <svg viewBox="0 0 400 230" class="painel" aria-hidden="true">
+                <!-- arco do conta-giros (fundo cinza + parte vermelha animada) -->
+                <path d="M40 190 A160 160 0 0 1 360 190" fill="none" stroke="#2A2D33" stroke-width="18"/>
+                <path id="arcoRpm" d="M40 190 A160 160 0 0 1 360 190" fill="none" stroke="#E10600" stroke-width="18" stroke-dasharray="503" stroke-dashoffset="300"/>
+                <!-- número grande de rotação -->
+                <text id="telaRpm" x="200" y="150" text-anchor="middle" class="t-grande">4300</text>
+                <text x="200" y="172" text-anchor="middle" class="t-pequeno">RPM</text>
+                <!-- leituras laterais -->
+                <text x="18" y="40" class="t-rotulo">MAP</text>
+                <text id="telaMap" x="18" y="64" class="t-valor">1.20</text>
+                <text x="382" y="40" text-anchor="end" class="t-rotulo">LAMBDA</text>
+                <text id="telaLambda" x="382" y="64" text-anchor="end" class="t-valor">0.86</text>
+                <text x="18" y="218" class="t-rotulo">TPS 100%</text>
+                <text x="382" y="218" text-anchor="end" class="t-rotulo">ÁGUA 88°C</text>
+              </svg>
+            </div>
+            <img class="ecu-logo" src="img/logo-gtinjection.png" alt="" width="96" height="20">
+          </div>
+          <div class="ecu-base" aria-hidden="true"></div>
+        </div>
+
+        <!-- Destaques à direita (no celular vão para baixo) -->
+        <ul class="destaques">
+          <li data-i18n="dest1">Tela colorida sensível ao toque</li>
+          <li data-i18n="dest2">Mapa de injeção 32 × 32 com 16 bits</li>
+          <li data-i18n="dest3">Ajustes com o motor funcionando</li>
+          <li data-i18n="dest4">Atualização de firmware pelo USB</li>
+        </ul>
       </div>
-
-      <!-- Leitura "ao vivo" do ponto que percorre o mapa -->
-      <dl class="leitura" aria-hidden="true">
-        <div><dt>rpm</dt><dd id="lerRpm">0</dd></div>
-        <div><dt>kPa</dt><dd id="lerKpa">0</dd></div>
-        <div><dt>ms</dt><dd id="lerMs">0.00</dd></div>
-      </dl>
-
-      <p class="dica-arrastar" data-i18n="arraste">Arraste para girar o mapa</p>
     </section>
 
-    <!-- ================= PRODUTOS ================= -->
-    <section id="produtos" class="secao">
-      <h2 class="titulo-secao" data-i18n="produtosTitulo">Produtos</h2>
+    <!-- ================= FILEIRA DE PRODUTOS ================= -->
+    <section id="produtos" class="faixa-clara">
+      <div class="dentro">
+        <h2 class="titulo" data-i18n="produtosTitulo">Produtos</h2>
 
-      <!-- ---------- ECU 68 pinos ---------- -->
-      <article class="produto">
-        <div class="produto-visual">
-          <!-- Desenho do conector de 68 pinos (2 fileiras de 34),
-               gerado pelo js/site.js. Os pinos acendem em sequência. -->
-          <svg id="conector" class="conector" viewBox="0 0 680 220" role="img" aria-labelledby="conectorTitulo">
-            <title id="conectorTitulo">Conector de 68 pinos da ECU</title>
-          </svg>
+        <div class="cartoes">
+          <!-- ECU -->
+          <a class="cartao" href="#ecu">
+            <div class="cartao-imagem cartao-escuro">
+              <!-- miniatura da ECU (mesmo desenho do banner, menor) -->
+              <div class="ecu ecu-mini" aria-hidden="true"><div class="ecu-tela"><span class="mini-rpm">4300</span></div></div>
+            </div>
+            <div class="cartao-texto">
+              <h3 data-i18n="ecuNome">ECU GT Injection 68 pinos</h3>
+              <p data-i18n="ecuResumo">Injeção e ignição programáveis com tela touch.</p>
+              <span class="cartao-link" data-i18n="saibaMais">Saiba mais</span>
+            </div>
+          </a>
+          <!-- GTmanager -->
+          <a class="cartao" href="#gtmanager">
+            <div class="cartao-imagem cartao-escuro">
+              <div class="janela janela-mini" aria-hidden="true">
+                <div class="janela-barra"><b>GTmanager</b></div>
+                <div class="tabela-mini" data-tabela="16"></div>
+              </div>
+            </div>
+            <div class="cartao-texto">
+              <h3>GTmanager</h3>
+              <p data-i18n="gtmResumo">Software para Windows: mapas, ajustes e atualização.</p>
+              <span class="cartao-link" data-i18n="saibaMais">Saiba mais</span>
+            </div>
+          </a>
         </div>
+      </div>
+    </section>
 
+    <!-- ================= DETALHE DA ECU ================= -->
+    <section id="ecu" class="faixa-escura">
+      <div class="dentro produto">
         <div class="produto-texto">
-          <h3 data-i18n="ecuNome">ECU GT Injection 68 pinos</h3>
-          <p data-i18n="ecuDesc">
-            Módulo de injeção e ignição programável. Todos os ajustes — mapas,
-            configuração de cilindros, bobinas e roda fônica — podem ser feitos
-            com o motor em funcionamento, direto na tela da ECU ou pelo GTmanager.
-          </p>
+          <p class="sobretitulo" data-i18n="ecuLinha">Injeção e ignição programáveis</p>
+          <h2 data-i18n="ecuNome">ECU GT Injection 68 pinos</h2>
+          <p data-i18n="ecuDesc">Todos os ajustes — mapas, configuração de cilindros, bobinas e roda fônica — podem ser feitos com o motor em funcionamento, direto na tela da ECU ou pelo GTmanager.</p>
 
-          <!-- Ficha técnica: cada linha é um dado do produto.
-               CONFERIR estes dados antes de publicar. -->
+          <!-- Ficha técnica. CONFERIR antes de publicar.
+               (Por decisão da empresa, o processador NÃO é divulgado.) -->
           <dl class="ficha">
-            <div><dt data-i18n="fProcessador">Processador</dt><dd data-i18n="fProcessadorV">ARM Cortex-M7 de 216 MHz</dd></div>
-            <div><dt data-i18n="fMapa">Mapa de injeção</dt><dd data-i18n="fMapaV">38 × 35 pontos, 16 bits por ponto</dd></div>
+            <div><dt data-i18n="fMapa">Mapa de injeção</dt><dd data-i18n="fMapaV">32 × 32 pontos, 16 bits por ponto</dd></div>
             <div><dt data-i18n="fResolucao">Resolução do tempo de injeção</dt><dd>1 µs</dd></div>
             <div><dt data-i18n="fTela">Tela</dt><dd data-i18n="fTelaV">Colorida, sensível ao toque</dd></div>
             <div><dt data-i18n="fConector">Conector</dt><dd data-i18n="fConectorV">68 pinos</dd></div>
             <div><dt data-i18n="fUsb">Comunicação</dt><dd data-i18n="fUsbV">USB com o GTmanager</dd></div>
             <div><dt data-i18n="fIdiomas">Idiomas</dt><dd data-i18n="fIdiomasV">Português, inglês e espanhol</dd></div>
           </dl>
+          <a class="botao botao-vermelho" href="#onde-comprar" data-i18n="querEcu">Quero a minha</a>
         </div>
-      </article>
-
-      <!-- ---------- GTmanager ---------- -->
-      <article class="produto produto-invertido">
         <div class="produto-visual">
-          <!-- Janela ilustrativa do GTmanager: a tabela colorida é gerada
-               pelo js/site.js com a MESMA fórmula do mapa 3D da abertura. -->
+          <!-- Conector de 68 pinos desenhado pelo site.js -->
+          <svg id="conector" class="conector" viewBox="0 0 680 220" role="img" aria-labelledby="conectorTitulo">
+            <title id="conectorTitulo">Conector de 68 pinos da ECU</title>
+          </svg>
+        </div>
+      </div>
+    </section>
+
+    <!-- ================= DETALHE DO GTMANAGER ================= -->
+    <section id="gtmanager" class="faixa-clara">
+      <div class="dentro produto produto-invertido">
+        <div class="produto-visual">
+          <!-- Janela ilustrativa do GTmanager com o mapa 32 x 32 colorido -->
           <div class="janela" role="img" data-i18n-aria="janelaAria" aria-label="Ilustração da tabela de injeção no GTmanager">
             <div class="janela-barra"><span></span><span></span><span></span><b>GTmanager</b></div>
-            <div id="tabelaMini" class="tabela-mini"></div>
+            <div class="tabela-mini" data-tabela="32"></div>
           </div>
         </div>
-
         <div class="produto-texto">
-          <h3>GTmanager</h3>
-          <p data-i18n="gtmDesc">
-            Programa para Windows que conversa com a ECU pela porta USB. Com ele você
-            edita os mapas no computador, salva e compara ajustes e atualiza o
-            firmware da ECU.
-          </p>
-          <ul class="lista-recursos">
+          <p class="sobretitulo" data-i18n="gtmLinha">Software para Windows</p>
+          <h2>GTmanager</h2>
+          <p data-i18n="gtmDesc">Conecta na ECU pela porta USB. Edite os mapas no computador, salve e compare ajustes e atualize o firmware da ECU.</p>
+          <ul class="lista">
             <li data-i18n="gtm1">Edição dos mapas com o motor funcionando</li>
             <li data-i18n="gtm2">Salvar e abrir ajustes no computador</li>
             <li data-i18n="gtm3">Atualização do firmware da ECU pelo USB</li>
-            <li data-i18n="gtm4">Disponível em português, inglês e espanhol</li>
+            <li data-i18n="gtm4">Em português, inglês e espanhol</li>
           </ul>
-          <a class="botao botao-linha" href="#downloads" data-i18n="baixarGtm">Baixar o GTmanager</a>
+          <a class="botao botao-vermelho" href="#downloads" data-i18n="baixarGtm">Baixar o GTmanager</a>
         </div>
-      </article>
+      </div>
     </section>
 
     <!-- ================= DOWNLOADS =================
-         As linhas abaixo são montadas automaticamente pelo js/site.js
-         a partir da lista em js/downloads.js. Para publicar uma versão
-         nova, edite só o js/downloads.js. -->
-    <section id="downloads" class="secao secao-downloads">
-      <h2 class="titulo-secao" data-i18n="downloadsTitulo">Downloads</h2>
-      <p class="intro" data-i18n="downloadsIntro">
-        Use sempre o GTmanager e o firmware mais recentes. Cada versão de firmware
-        indica a versão mínima do GTmanager necessária para gravá-la.
-      </p>
+         As linhas são montadas pelo js/site.js a partir do js/downloads.js -->
+    <section id="downloads" class="faixa-cinza">
+      <div class="dentro">
+        <h2 class="titulo" data-i18n="downloadsTitulo">Downloads</h2>
+        <p class="intro" data-i18n="downloadsIntro">Use sempre o GTmanager e o firmware mais recentes. Cada firmware indica a versão mínima do GTmanager necessária para gravá-lo.</p>
 
-      <!-- GTmanager -->
-      <div class="bloco-download">
-        <h3 data-i18n="dlGtm">GTmanager para Windows</h3>
-        <div id="listaGtm"></div>
-      </div>
-
-      <!-- Firmware da ECU: versão atual + versões anteriores -->
-      <div class="bloco-download">
-        <h3 data-i18n="dlFirmware">Firmware da ECU 68 pinos</h3>
-        <div id="listaFirmware"></div>
-
-        <details class="anteriores" id="blocoAnteriores">
-          <summary data-i18n="anteriores">Versões anteriores</summary>
-          <div id="listaAnteriores"></div>
-        </details>
-
-        <!-- Como atualizar: é uma sequência de verdade, por isso é numerada -->
-        <div class="como-atualizar">
-          <h4 data-i18n="comoTitulo">Como atualizar o firmware</h4>
-          <ol>
-            <li data-i18n="como1">Baixe o GTmanager e o firmware mais recentes desta página.</li>
-            <li data-i18n="como2">Salve uma cópia do ajuste atual da ECU no GTmanager.</li>
-            <li data-i18n="como3">Ligue a ECU ao computador pelo cabo USB, com o motor desligado.</li>
-            <li data-i18n="como4">No GTmanager, escolha atualizar o firmware e selecione o arquivo baixado.</li>
-            <li data-i18n="como5">Aguarde o fim da gravação sem desligar a ECU nem o cabo. O programa e as telas são gravados juntos.</li>
-          </ol>
+        <div class="bloco-download">
+          <h3 data-i18n="dlGtm">GTmanager para Windows</h3>
+          <div id="listaGtm"></div>
         </div>
-      </div>
 
-      <!-- Manuais em PDF -->
-      <div class="bloco-download">
-        <h3 data-i18n="dlManuais">Manuais e diagramas</h3>
-        <div id="listaManuais"></div>
+        <div class="bloco-download">
+          <h3 data-i18n="dlFirmware">Firmware da ECU 68 pinos</h3>
+          <div id="listaFirmware"></div>
+          <details class="anteriores">
+            <summary data-i18n="anteriores">Versões anteriores</summary>
+            <div id="listaAnteriores"></div>
+          </details>
+
+          <!-- Passo a passo: é uma sequência, por isso é numerada -->
+          <div class="como-atualizar">
+            <h4 data-i18n="comoTitulo">Como atualizar o firmware</h4>
+            <ol>
+              <li data-i18n="como1">Baixe o GTmanager e o firmware mais recentes desta página.</li>
+              <li data-i18n="como2">Salve uma cópia do ajuste atual da ECU no GTmanager.</li>
+              <li data-i18n="como3">Ligue a ECU ao computador pelo cabo USB, com o motor desligado.</li>
+              <li data-i18n="como4">No GTmanager, escolha atualizar o firmware e selecione o arquivo baixado.</li>
+              <li data-i18n="como5">Aguarde o fim da gravação sem desligar a ECU nem o cabo. O programa e as telas são gravados juntos.</li>
+            </ol>
+          </div>
+        </div>
+
+        <div class="bloco-download">
+          <h3 data-i18n="dlManuais">Manuais e diagramas</h3>
+          <div id="listaManuais"></div>
+        </div>
       </div>
     </section>
 
     <!-- ================= ONDE COMPRAR ================= -->
-    <section id="onde-comprar" class="secao secao-comprar">
-      <h2 class="titulo-secao" data-i18n="comprarTitulo">Onde comprar</h2>
-      <div class="comprar-grade">
-        <p data-i18n="comprarTexto">
-          Vendemos direto da fábrica e por oficinas parceiras. Fale com a gente
-          para saber o preço, o prazo e a oficina parceira mais próxima de você.
-        </p>
+    <section id="onde-comprar" class="faixa-vermelha">
+      <div class="dentro comprar">
+        <div>
+          <h2 data-i18n="comprarTitulo">Onde comprar</h2>
+          <p data-i18n="comprarTexto">Vendemos direto da fábrica e por oficinas parceiras. Fale com a gente para saber preço, prazo e a oficina parceira mais próxima.</p>
+        </div>
         <div class="acoes">
-          <!-- TROCAR 5500000000000 pelo número do WhatsApp da empresa (com DDI 55 e DDD, só números) -->
-          <a class="botao botao-principal" href="https://wa.me/5500000000000" target="_blank" rel="noopener" data-i18n="whats">Falar pelo WhatsApp</a>
-          <a class="botao botao-linha" href="mailto:contato@gtinjection.com.br" data-i18n="email">Enviar e-mail</a>
+          <!-- TROCAR 5500000000000 pelo WhatsApp da empresa (55 + DDD + número, só números) -->
+          <a class="botao botao-branco" href="https://wa.me/5500000000000" target="_blank" rel="noopener" data-i18n="whats">Falar pelo WhatsApp</a>
+          <a class="botao botao-contorno-branco" href="mailto:contato@gtinjection.com.br" data-i18n="email">Enviar e-mail</a>
         </div>
       </div>
-      <p class="parceiro" data-i18n="parceiro">
-        Tem uma oficina e quer revender a GT Injection? Escreva para contato@gtinjection.com.br.
-      </p>
     </section>
 
-    <!-- ================= SUPORTE / CONTATO ================= -->
-    <section id="suporte" class="secao secao-suporte">
-      <h2 class="titulo-secao" data-i18n="suporteTitulo">Suporte</h2>
-      <!-- TROCAR os e-mails e o WhatsApp pelos reais, se forem diferentes -->
-      <dl class="contatos">
-        <div>
-          <dt data-i18n="cTecnico">Suporte técnico</dt>
-          <dd><a href="mailto:suporte@gtinjection.com.br">suporte@gtinjection.com.br</a></dd>
-        </div>
-        <div>
-          <dt data-i18n="cComercial">Comercial</dt>
-          <dd><a href="mailto:contato@gtinjection.com.br">contato@gtinjection.com.br</a></dd>
-        </div>
-        <div>
-          <dt>WhatsApp</dt>
-          <dd><a href="https://wa.me/5500000000000" target="_blank" rel="noopener">+55 (00) 00000-0000</a></dd>
-        </div>
-        <div>
-          <dt data-i18n="cHorario">Horário</dt>
-          <dd data-i18n="cHorarioV">Segunda a sexta, das 8h às 18h</dd>
-        </div>
-      </dl>
-      <p class="intro" data-i18n="suporteDica">
-        Ao pedir suporte, informe a versão do firmware e do GTmanager e, se possível,
-        envie o arquivo de ajuste salvo no GTmanager.
-      </p>
+    <!-- ================= SUPORTE ================= -->
+    <section id="suporte" class="faixa-clara">
+      <div class="dentro">
+        <h2 class="titulo" data-i18n="suporteTitulo">Suporte</h2>
+        <!-- TROCAR e-mails, WhatsApp e horário pelos reais -->
+        <dl class="contatos">
+          <div><dt data-i18n="cTecnico">Suporte técnico</dt><dd><a href="mailto:suporte@gtinjection.com.br">suporte@gtinjection.com.br</a></dd></div>
+          <div><dt data-i18n="cComercial">Comercial</dt><dd><a href="mailto:contato@gtinjection.com.br">contato@gtinjection.com.br</a></dd></div>
+          <div><dt>WhatsApp</dt><dd><a href="https://wa.me/5500000000000" target="_blank" rel="noopener">+55 (00) 00000-0000</a></dd></div>
+          <div><dt data-i18n="cHorario">Horário</dt><dd data-i18n="cHorarioV">Segunda a sexta, das 8h às 18h</dd></div>
+        </dl>
+        <p class="intro" data-i18n="suporteDica">Ao pedir suporte, informe a versão do firmware e do GTmanager e, se possível, envie o arquivo de ajuste salvo no GTmanager.</p>
+      </div>
     </section>
   </main>
 
-  <!-- ================= RODAPÉ ================= -->
+  <!-- ================= RODAPÉ PRETO ================= -->
   <footer class="rodape">
-    <span class="marca marca-pequena"><span class="marca-gt">GT</span><span class="marca-nome">injection</span></span>
-    <p>© <span id="ano">2026</span> GT Injection. <span data-i18n="direitos">Todos os direitos reservados.</span></p>
+    <div class="dentro rodape-dentro">
+      <img src="img/logo-gtinjection.png" alt="GT injection" width="144" height="30">
+      <nav class="rodape-menu" aria-label="Rodapé">
+        <a href="#produtos" data-i18n="menuProdutos">Produtos</a>
+        <a href="#downloads" data-i18n="menuDownloads">Downloads</a>
+        <a href="#onde-comprar" data-i18n="menuComprar">Onde comprar</a>
+        <a href="#suporte" data-i18n="menuSuporte">Suporte</a>
+      </nav>
+      <p>© <span id="ano">2026</span> GT Injection. <span data-i18n="direitos">Todos os direitos reservados.</span></p>
+    </div>
   </footer>
 
-  <!-- Scripts: a ordem importa.
-       downloads.js e idioma.js primeiro (dados), depois quem usa os dados. -->
+  <!-- Botão flutuante do WhatsApp (canto inferior direito). TROCAR o número. -->
+  <a class="whats-flutuante" href="https://wa.me/5500000000000" target="_blank" rel="noopener" aria-label="WhatsApp">
+    <svg viewBox="0 0 32 32" aria-hidden="true"><path fill="#fff" d="M16 3a13 13 0 0 0-11.2 19.6L3 29l6.6-1.7A13 13 0 1 0 16 3Zm0 23.6a10.6 10.6 0 0 1-5.4-1.5l-.4-.2-3.9 1 1-3.8-.2-.4A10.6 10.6 0 1 1 16 26.6Zm5.8-7.9c-.3-.2-1.9-.9-2.2-1s-.5-.2-.7.2-.8 1-1 1.2-.4.2-.7 0a8.7 8.7 0 0 1-4.3-3.8c-.3-.6.3-.5.9-1.7.1-.2 0-.4 0-.5l-1-2.4c-.3-.6-.5-.5-.7-.5h-.6a1.2 1.2 0 0 0-.9.4 3.6 3.6 0 0 0-1.1 2.7 6.3 6.3 0 0 0 1.3 3.3 14.4 14.4 0 0 0 5.5 4.9c2 .9 2.8.9 3.9.8a3.3 3.3 0 0 0 2.1-1.5 2.7 2.7 0 0 0 .2-1.5c-.1-.2-.3-.3-.5-.4Z"/></svg>
+  </a>
+
   <script src="js/downloads.js"></script>
   <script src="js/idioma.js"></script>
-  <script src="js/mapa3d.js"></script>
   <script src="js/site.js"></script>
 </body>
 </html>

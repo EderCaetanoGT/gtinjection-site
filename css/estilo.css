@@ -1,410 +1,397 @@
 /* =====================================================================
-   estilo.css — visual do site GT Injection
+   estilo.css — visual do site GT Injection (versão 2)
    ---------------------------------------------------------------------
-   Ideia do visual: tela de calibração de motor. Fundo azul-aço escuro
-   (como o painel de um dinamômetro), texto claro e as cores de
-   "mapa de calor" que todo preparador conhece das tabelas de injeção:
-   azul (mistura pobre) -> verde -> amarelo -> vermelho (rica).
-   O âmbar é a cor de destaque (botões e links).
+   Linha visual: igual ao mundo das injeções programáveis — cabeçalho
+   preto, banner escuro com brilho vermelho, vermelho nos botões e
+   destaques, títulos condensados em itálico. As seções de conteúdo
+   alternam claro e escuro para ficar fácil de ler.
+   O vermelho é o mesmo do "GT" do logo.
    ===================================================================== */
 
-/* ---------- Variáveis: mude aqui as cores e fontes do site inteiro ---------- */
+/* ---------- Variáveis: mude aqui cores e fontes do site inteiro ---------- */
 :root {
-  --fundo:        #13202A;  /* azul-aço escuro: fundo geral */
-  --painel:       #1A2B37;  /* um pouco mais claro: faixas e blocos */
-  --linha:        #2B4050;  /* linhas divisórias */
-  --texto:        #E4EAEE;  /* texto principal */
-  --texto-suave:  #93A7B5;  /* texto secundário */
-  --ambar:        #F2A93B;  /* destaque: botões e links */
-  --ambar-escuro: #C9821C;
+  --preto:        #0B0C0E;   /* cabeçalho, banner e rodapé */
+  --grafite:      #16181C;   /* seções escuras */
+  --grafite-2:    #22252B;   /* blocos dentro das seções escuras */
+  --vermelho:     #E10600;   /* cor da marca (o "GT" do logo) */
+  --vermelho-esc: #B30500;   /* vermelho ao passar o mouse */
+  --branco:       #FFFFFF;
+  --cinza-claro:  #F2F3F5;   /* fundo das seções claras alternadas */
+  --cinza-linha:  #DADDE2;   /* linhas nas seções claras */
+  --texto:        #1C1E22;   /* texto nas seções claras */
+  --texto-suave:  #5C626C;   /* texto secundário nas seções claras */
+  --texto-escuro-suave: #A5ABB4; /* texto secundário nas seções escuras */
 
-  /* Escala do mapa de calor (pobre -> rica), usada no mapa 3D e na tabela */
-  --calor-1: #2E6DB4;
-  --calor-2: #2BA6A0;
-  --calor-3: #9BC53D;
-  --calor-4: #F2C14E;
-  --calor-5: #E8743B;
-  --calor-6: #D7263D;
+  /* Escala do mapa de calor (tabela do GTmanager): pobre -> rica */
+  --calor-1: #2E6DB4; --calor-2: #2BA6A0; --calor-3: #9BC53D;
+  --calor-4: #F2C14E; --calor-5: #E8743B; --calor-6: #D7263D;
 
-  /* Uma família de fonte em duas larguras */
-  --fonte-titulo: "Saira Extra Condensed", "Arial Narrow", sans-serif;
-  --fonte-texto:  "Saira", "Segoe UI", Roboto, sans-serif;
+  --fonte-titulo: "Barlow Condensed", "Arial Narrow", sans-serif;
+  --fonte-texto:  "Barlow", "Segoe UI", Roboto, sans-serif;
 
-  /* Escala de tamanhos de texto (proporção ~1,333) */
-  --t-pequeno: 0.875rem;
-  --t-base:    1.0625rem;
-  --t-medio:   1.4rem;
-  --t-grande:  2.4rem;
-  --t-enorme:  clamp(3rem, 7.5vw, 6.6rem);
-
-  --largura-max: 1200px;
-  --altura-topo: 68px;
+  --largura-max: 1240px;
+  --altura-topo: 76px;
 }
 
 /* ---------- Base ---------- */
 *, *::before, *::after { box-sizing: border-box; }
-
 html { scroll-behavior: smooth; scroll-padding-top: var(--altura-topo); }
-
 body {
-  margin: 0;
-  background: var(--fundo);
-  color: var(--texto);
-  font-family: var(--fonte-texto);
-  font-size: var(--t-base);
-  line-height: 1.6;
+  margin: 0; background: var(--branco); color: var(--texto);
+  font-family: var(--fonte-texto); font-size: 1.0625rem; line-height: 1.6;
   -webkit-font-smoothing: antialiased;
 }
-
-a { color: var(--ambar); }
-a:hover { color: #FFC56A; }
-
-/* Contorno bem visível para quem navega com o teclado (Tab) */
-:focus-visible { outline: 3px solid var(--ambar); outline-offset: 3px; border-radius: 2px; }
-
-/* Link "pular para o conteúdo": só aparece ao receber foco pelo teclado */
-.pular {
-  position: absolute; left: 1rem; top: -100px; z-index: 100;
-  background: var(--ambar); color: var(--fundo); padding: .5rem 1rem;
-}
+img { max-width: 100%; display: block; }
+a { color: var(--vermelho); }
+:focus-visible { outline: 3px solid var(--vermelho); outline-offset: 3px; }
+.sr { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); }
+.pular { position: absolute; left: 1rem; top: -100px; z-index: 200; background: var(--vermelho); color: #fff; padding: .5rem 1rem; }
 .pular:focus { top: 1rem; }
 
-h1, h2, h3, h4 { font-family: var(--fonte-titulo); font-weight: 700; line-height: 1.05; margin: 0; }
-
-/* ---------- Cabeçalho fixo ---------- */
-.topo {
-  position: fixed; inset: 0 0 auto 0; z-index: 50;
-  height: var(--altura-topo);
-  display: flex; align-items: center; justify-content: space-between;
-  padding: 0 clamp(1rem, 4vw, 3rem);
-  /* fundo semitransparente com desfoque: o mapa aparece por trás ao rolar */
-  background: rgba(19, 32, 42, .78);
-  backdrop-filter: blur(10px);
-  -webkit-backdrop-filter: blur(10px);
-  border-bottom: 1px solid rgba(43, 64, 80, .6);
-}
-
-/* Marca provisória em texto (até existir um logo) */
-.marca { display: inline-flex; align-items: baseline; text-decoration: none; color: var(--texto); }
-.marca-gt {
+/* Títulos: condensados, pesados, em itálico — o "jeito pista" */
+h1, h2, h3, h4 {
   font-family: var(--fonte-titulo); font-weight: 800; font-style: italic;
-  font-size: 1.9rem; color: var(--ambar); letter-spacing: -.02em; margin-right: .12em;
+  text-transform: uppercase; line-height: 1; margin: 0; letter-spacing: .01em;
 }
-.marca-nome { font-family: var(--fonte-titulo); font-weight: 500; font-size: 1.55rem; letter-spacing: .01em; }
-.marca:hover { color: var(--texto); }
 
-.menu { display: flex; align-items: center; gap: clamp(1rem, 2.5vw, 2.2rem); }
-.menu > a { color: var(--texto); text-decoration: none; font-weight: 500; font-size: .98rem; }
-.menu > a:hover { color: var(--ambar); }
+.dentro { max-width: var(--largura-max); margin: 0 auto; padding: 0 clamp(1rem, 4vw, 2.5rem); }
 
-/* Botões de idioma PT / EN / ES */
-.idiomas { display: flex; border: 1px solid var(--linha); border-radius: 4px; overflow: hidden; }
+/* ---------- Faixa vermelha de aviso ---------- */
+.aviso { background: var(--vermelho); text-align: center; padding: .45rem 1rem; }
+.aviso a { color: #fff; text-decoration: none; font-weight: 600; font-size: .92rem; }
+.aviso a:hover { text-decoration: underline; }
+
+/* ---------- Cabeçalho preto ---------- */
+.topo {
+  position: sticky; top: 0; z-index: 100;
+  background: var(--preto); border-bottom: 1px solid #1F2226;
+}
+.topo-dentro {
+  max-width: var(--largura-max); margin: 0 auto; height: var(--altura-topo);
+  padding: 0 clamp(1rem, 4vw, 2.5rem);
+  display: flex; align-items: center; justify-content: space-between; gap: 2rem;
+}
+.marca img { height: 36px; width: auto; image-rendering: auto; }
+
+.menu { display: flex; align-items: center; gap: clamp(1rem, 2.6vw, 2.4rem); }
+.menu > a {
+  color: #fff; text-decoration: none;
+  font-family: var(--fonte-titulo); font-weight: 700; font-size: 1.15rem;
+  text-transform: uppercase; letter-spacing: .04em;
+  padding: .4rem 0; border-bottom: 2px solid transparent;
+}
+.menu > a:hover { border-bottom-color: var(--vermelho); }
+
+/* Bandeiras */
+.idiomas { display: flex; gap: .5rem; margin-left: .6rem; }
 .idiomas button {
-  background: none; border: 0; color: var(--texto-suave);
-  font: 600 .8rem var(--fonte-texto); padding: .35rem .6rem; cursor: pointer;
+  background: none; border: 2px solid transparent; padding: 1px; cursor: pointer;
+  border-radius: 3px; line-height: 0; opacity: .55; transition: opacity .15s;
 }
-.idiomas button[aria-pressed="true"] { background: var(--ambar); color: var(--fundo); }
+.idiomas button svg { width: 26px; height: 18px; border-radius: 2px; }
+.idiomas button:hover { opacity: .9; }
+.idiomas button[aria-pressed="true"] { opacity: 1; border-color: var(--vermelho); }
 
-/* Botão de menu (celular) — escondido no computador */
 .botao-menu { display: none; }
 
 /* ---------- Botões ---------- */
 .botao {
-  display: inline-block; text-decoration: none;
-  font-family: var(--fonte-texto); font-weight: 600; font-size: 1rem;
-  padding: .8rem 1.4rem; border-radius: 3px;
-  transition: background .15s, color .15s, border-color .15s;
+  display: inline-block; text-decoration: none; cursor: pointer;
+  font-family: var(--fonte-titulo); font-weight: 700; font-style: italic;
+  font-size: 1.2rem; text-transform: uppercase; letter-spacing: .03em;
+  padding: .75rem 1.7rem;
+  /* cantos cortados em diagonal, como a bandeirinha do logo */
+  clip-path: polygon(10px 0, 100% 0, calc(100% - 10px) 100%, 0 100%);
+  transition: background .15s, color .15s;
 }
-.botao-principal { background: var(--ambar); color: var(--fundo); }
-.botao-principal:hover { background: #FFC56A; color: var(--fundo); }
-.botao-linha { border: 1px solid var(--texto-suave); color: var(--texto); }
-.botao-linha:hover { border-color: var(--ambar); color: var(--ambar); }
+.botao-vermelho { background: var(--vermelho); color: #fff; }
+.botao-vermelho:hover { background: var(--vermelho-esc); color: #fff; }
+.botao-contorno { background: rgba(255,255,255,.08); color: #fff; box-shadow: inset 0 0 0 2px rgba(255,255,255,.6); }
+.botao-contorno:hover { background: #fff; color: var(--preto); }
+.botao-branco { background: #fff; color: var(--vermelho); }
+.botao-branco:hover { background: var(--preto); color: #fff; }
+.botao-contorno-branco { color: #fff; box-shadow: inset 0 0 0 2px #fff; }
+.botao-contorno-branco:hover { background: #fff; color: var(--vermelho); }
 .acoes { display: flex; flex-wrap: wrap; gap: .9rem; }
 
 /* =====================================================================
-   ABERTURA — o mapa 3D ocupa a tela inteira, o texto fica por cima
+   BANNER PRINCIPAL
    ===================================================================== */
-.abertura {
-  position: relative;
-  min-height: 100svh;
-  display: grid;
-  grid-template-columns: minmax(0, 1fr);
-  align-items: center;
-  padding: calc(var(--altura-topo) + 2rem) clamp(1rem, 5vw, 4rem) 4rem;
-  overflow: hidden;
-  /* leve vinheta para o texto ficar legível sobre o mapa */
+.banner {
+  position: relative; overflow: hidden; color: #fff;
+  /* fundo preto com brilho vermelho embaixo, como luz de pista */
   background:
-    radial-gradient(ellipse at 72% 55%, rgba(26,43,55,.0) 0%, rgba(19,32,42,.0) 40%, var(--fundo) 85%),
-    var(--fundo);
+    radial-gradient(ellipse 70% 55% at 62% 100%, rgba(225,6,0,.55), transparent 70%),
+    radial-gradient(ellipse 40% 40% at 85% 20%, rgba(225,6,0,.18), transparent 70%),
+    linear-gradient(180deg, #050506 0%, #120607 100%);
+  min-height: min(720px, calc(100svh - var(--altura-topo) - 32px));
+  display: flex; align-items: center;
+}
+/* faixas diagonais vermelhas nas bordas (detalhe de "velocidade") */
+.banner::before, .banner::after {
+  content: ""; position: absolute; top: 0; bottom: 0; width: 6px;
+  background: linear-gradient(180deg, transparent, var(--vermelho) 30%, var(--vermelho) 70%, transparent);
+  transform: skewX(-14deg); opacity: .8;
+}
+.banner::before { left: 3%; }
+.banner::after { right: 3%; }
+
+#faiscas { position: absolute; inset: 0; width: 100%; height: 100%; pointer-events: none; }
+
+.banner-dentro {
+  position: relative; z-index: 1; width: 100%;
+  max-width: var(--largura-max); margin: 0 auto;
+  padding: 3.5rem clamp(1rem, 4vw, 2.5rem);
+  display: grid; grid-template-columns: minmax(0,1fr) minmax(0,1.15fr) minmax(0,.7fr); gap: 2.2rem; align-items: center;
+}
+.banner-linha {
+  margin: 0 0 .6rem; font-family: var(--fonte-titulo); font-weight: 700; font-style: italic;
+  text-transform: uppercase; letter-spacing: .12em; color: var(--texto-escuro-suave); font-size: 1.1rem;
+}
+.banner h1 { font-size: clamp(2.6rem, 4.6vw, 4.8rem); line-height: .92; }
+.banner h1 span { display: block; }
+.banner h1 .vermelho { color: var(--vermelho); }
+.banner-sub { margin: 1.3rem 0 2rem; color: #D6D9DE; max-width: 30rem; font-size: 1.1rem; }
+
+/* ---------- Ilustração da ECU ---------- */
+.banner-produto { position: relative; display: grid; justify-items: center; }
+.ecu {
+  position: relative; width: 100%; max-width: 460px; aspect-ratio: 1.62;
+  border-radius: 26px; padding: 18px 18px 38px;
+  /* corpo preto com reflexo, imitando plástico injetado */
+  background: linear-gradient(160deg, #3A3D43 0%, #17181B 22%, #0C0D0F 60%, #26282C 100%);
+  box-shadow:
+    inset 0 0 0 2px #2E3136,
+    inset 0 2px 0 rgba(255,255,255,.18),
+    0 40px 60px -20px rgba(0,0,0,.9),
+    0 0 80px -10px rgba(225,6,0,.35);
+  transform: perspective(900px) rotateY(-12deg) rotateX(4deg);
+}
+.ecu-tela {
+  height: 100%; border-radius: 10px; overflow: hidden;
+  background: radial-gradient(ellipse at 50% 0%, #1B1D22, #050607 75%);
+  box-shadow: inset 0 0 0 2px #000, inset 0 0 30px rgba(0,0,0,.8);
+}
+.painel { width: 100%; height: 100%; }
+.painel text { font-family: var(--fonte-titulo); fill: #fff; }
+.painel .t-grande { font-size: 74px; font-weight: 800; font-style: italic; }
+.painel .t-pequeno { font-size: 16px; fill: var(--texto-escuro-suave); letter-spacing: .2em; }
+.painel .t-rotulo { font-size: 14px; fill: var(--texto-escuro-suave); letter-spacing: .08em; }
+.painel .t-valor { font-size: 28px; font-weight: 700; font-style: italic; }
+#arcoRpm { transition: stroke-dashoffset .25s linear; }
+.ecu-logo { position: absolute; bottom: 9px; left: 50%; transform: translateX(-50%); height: 20px; width: auto; }
+/* pedestal embaixo da ECU */
+.ecu-base {
+  width: 78%; height: 46px; margin-top: -6px; border-radius: 50%;
+  background: radial-gradient(ellipse at 50% 30%, #2A2C31, #0A0A0C 70%);
+  box-shadow: 0 18px 40px rgba(0,0,0,.8), 0 -2px 0 rgba(255,255,255,.08) inset;
 }
 
-#mapa3d {
-  position: absolute; inset: 0;
-  width: 100%; height: 100%;
-  cursor: grab;
-  touch-action: pan-y;   /* no celular, deixa rolar a página na vertical */
+/* Destaques à direita, com marcador vermelho inclinado (igual à bandeirinha do logo) */
+.destaques { list-style: none; margin: 0; padding: 0; display: grid; gap: 1.1rem; }
+.destaques li {
+  position: relative; padding-left: 1.9rem;
+  font-family: var(--fonte-titulo); font-weight: 700; font-style: italic;
+  text-transform: uppercase; font-size: 1.15rem; line-height: 1.15; letter-spacing: .02em;
 }
-#mapa3d.arrastando { cursor: grabbing; }
-
-.abertura-texto {
-  position: relative; z-index: 2;
-  max-width: 40rem;
-  pointer-events: none;            /* o arraste passa para o mapa... */
-}
-.abertura-texto .acoes { pointer-events: auto; }  /* ...mas os botões continuam clicáveis */
-
-.abertura h1 {
-  font-size: var(--t-enorme);
-  font-weight: 800;
-  letter-spacing: -.01em;
-  line-height: .92;
-  text-wrap: balance;
-  /* sombra suave para separar o título das linhas do mapa */
-  text-shadow: 0 2px 30px rgba(19,32,42,.9);
-}
-.abertura-sub {
-  margin: 1.4rem 0 2rem;
-  font-size: 1.15rem; color: var(--texto); max-width: 33rem;
-  text-shadow: 0 1px 12px rgba(19,32,42,.95);
-}
-
-/* Leitura ao vivo: rpm / kPa / ms */
-.leitura {
-  position: absolute; z-index: 2;
-  right: clamp(1rem, 5vw, 4rem); bottom: 3.2rem;
-  display: flex; gap: 2.2rem; margin: 0;
-  pointer-events: none;
-}
-.leitura div { text-align: right; }
-.leitura dt { font-size: var(--t-pequeno); color: var(--texto-suave); }
-.leitura dd {
-  margin: 0;
-  font-family: var(--fonte-titulo); font-weight: 700;
-  font-size: 2.6rem; line-height: 1;
-  font-variant-numeric: tabular-nums;   /* números com largura fixa: não "tremem" */
-  min-width: 4.2ch;
-}
-
-.dica-arrastar {
-  position: absolute; z-index: 2; left: clamp(1rem, 5vw, 4rem); bottom: 1.2rem;
-  margin: 0; font-size: var(--t-pequeno); color: var(--texto-suave);
+.destaques li::before {
+  content: ""; position: absolute; left: 0; top: .1rem; width: 12px; height: 22px;
+  background: var(--vermelho); transform: skewX(-18deg);
 }
 
 /* =====================================================================
    SEÇÕES
    ===================================================================== */
-.secao {
-  max-width: var(--largura-max);
-  margin: 0 auto;
-  padding: clamp(4rem, 9vw, 7.5rem) clamp(1rem, 5vw, 3rem);
-}
-.titulo-secao {
-  font-size: var(--t-grande);
-  font-weight: 800;
-  margin-bottom: 2.5rem;
-  padding-bottom: .8rem;
-  border-bottom: 1px solid var(--linha);
-}
-.intro { max-width: 44rem; color: var(--texto-suave); margin: -1rem 0 2.5rem; }
+.faixa-clara, .faixa-cinza, .faixa-escura, .faixa-vermelha { padding: clamp(3.5rem, 7vw, 6rem) 0; }
+.faixa-cinza { background: var(--cinza-claro); }
+.faixa-escura { background: var(--grafite); color: #fff; }
+.faixa-vermelha { background: var(--vermelho); color: #fff; }
 
-/* ---------- Produtos: duas linhas grandes, imagem e texto alternados ---------- */
-.produto {
-  display: grid;
-  grid-template-columns: 1.05fr 1fr;
-  gap: clamp(2rem, 5vw, 5rem);
-  align-items: center;
+/* Título de seção com traço vermelho inclinado embaixo */
+.titulo { font-size: clamp(2.2rem, 4vw, 3.2rem); margin-bottom: 2.4rem; display: inline-block; }
+.titulo::after {
+  content: ""; display: block; width: 64px; height: 6px; margin-top: .7rem;
+  background: var(--vermelho); transform: skewX(-18deg);
 }
-.produto + .produto { margin-top: clamp(4rem, 8vw, 7rem); }
-.produto-invertido .produto-visual { order: 2; }
+.intro { color: var(--texto-suave); max-width: 46rem; margin: -1rem 0 2.5rem; }
 
-.produto-texto h3 { font-size: var(--t-grande); margin-bottom: 1rem; }
-.produto-texto > p { margin: 0 0 1.8rem; max-width: 36rem; }
-
-/* Ficha técnica: nome à esquerda, valor à direita */
-.ficha { margin: 0; border-top: 1px solid var(--linha); }
-.ficha div {
-  display: grid; grid-template-columns: 1fr 1.2fr; gap: 1rem;
-  padding: .6rem 0; border-bottom: 1px solid var(--linha);
+/* ---------- Cartões de produto ---------- */
+.cartoes { display: grid; grid-template-columns: repeat(auto-fit, minmax(300px, 1fr)); gap: 1.6rem; }
+.cartao {
+  display: flex; flex-direction: column; text-decoration: none; color: var(--texto);
+  background: #fff; border: 1px solid var(--cinza-linha); border-radius: 6px; overflow: hidden;
+  transition: border-color .15s, transform .15s;
 }
-.ficha dt { color: var(--texto-suave); font-size: .95rem; }
-.ficha dd { margin: 0; font-weight: 500; }
+.cartao:hover { border-color: var(--vermelho); transform: translateY(-3px); }
+.cartao-imagem {
+  height: 250px; display: grid; place-items: center; padding: 1.5rem;
+}
+.cartao-escuro { background: radial-gradient(ellipse at 50% 120%, rgba(225,6,0,.45), transparent 60%), var(--preto); }
+.cartao-texto { padding: 1.4rem 1.5rem 1.6rem; }
+.cartao-texto h3 { font-size: 1.7rem; margin-bottom: .4rem; }
+.cartao-texto p { margin: 0 0 1rem; color: var(--texto-suave); }
+.cartao-link {
+  font-family: var(--fonte-titulo); font-weight: 700; font-style: italic; text-transform: uppercase;
+  color: var(--vermelho); letter-spacing: .04em;
+}
+/* miniatura da ECU dentro do cartão */
+.ecu-mini { max-width: 280px; transform: none; padding: 12px 12px 22px; border-radius: 18px; }
+.ecu-mini .ecu-tela { display: grid; place-items: center; }
+.mini-rpm { font-family: var(--fonte-titulo); font-weight: 800; font-style: italic; font-size: 3rem; color: #fff; }
+.mini-rpm::after { content: " rpm"; font-size: .9rem; color: var(--texto-escuro-suave); font-style: normal; }
+.janela-mini { width: 100%; max-width: 330px; }
 
-.lista-recursos { padding: 0; margin: 0 0 2rem; list-style: none; }
-.lista-recursos li { padding: .45rem 0 .45rem 1.6rem; position: relative; }
-/* marcador: pequeno traço com as cores do mapa de calor */
-.lista-recursos li::before {
-  content: ""; position: absolute; left: 0; top: 1.05rem;
-  width: .9rem; height: 3px;
-  background: linear-gradient(90deg, var(--calor-2), var(--calor-4), var(--calor-6));
+/* ---------- Detalhe de produto (texto + imagem) ---------- */
+.produto { display: grid; grid-template-columns: 1fr 1fr; gap: clamp(2rem, 5vw, 4.5rem); align-items: center; }
+.produto-invertido .produto-visual { order: -1; }
+.sobretitulo { margin: 0 0 .5rem; color: var(--vermelho); font-weight: 600; }
+.produto-texto h2 { font-size: clamp(2.2rem, 4vw, 3.2rem); margin-bottom: 1rem; }
+.produto-texto > p { margin: 0 0 1.6rem; max-width: 36rem; }
+.faixa-escura .produto-texto > p { color: #D6D9DE; }
+
+.ficha { margin: 0 0 2rem; }
+.ficha div { display: grid; grid-template-columns: 1fr 1.2fr; gap: 1rem; padding: .65rem 0; border-bottom: 1px solid #30343B; }
+.ficha dt { color: var(--texto-escuro-suave); }
+.ficha dd { margin: 0; font-weight: 600; }
+
+.lista { list-style: none; padding: 0; margin: 0 0 2rem; }
+.lista li { position: relative; padding: .4rem 0 .4rem 1.6rem; }
+.lista li::before {
+  content: ""; position: absolute; left: 0; top: .78rem; width: 9px; height: 14px;
+  background: var(--vermelho); transform: skewX(-18deg);
 }
 
-/* Desenho do conector de 68 pinos */
-.conector { width: 100%; height: auto; display: block; }
+.conector { width: 100%; height: auto; }
 
 /* Janela ilustrativa do GTmanager */
 .janela {
-  background: #0F1A22;
-  border: 1px solid var(--linha);
-  border-radius: 6px;
-  overflow: hidden;
-  box-shadow: 0 30px 60px -30px rgba(0,0,0,.7);
+  background: #0F1114; border-radius: 8px; overflow: hidden;
+  box-shadow: 0 30px 60px -25px rgba(0,0,0,.55), 0 0 0 1px #2A2D33;
 }
 .janela-barra {
-  display: flex; align-items: center; gap: .4rem;
-  padding: .55rem .8rem; background: var(--painel);
-  border-bottom: 1px solid var(--linha); font-size: .85rem;
+  display: flex; align-items: center; gap: .4rem; padding: .55rem .8rem;
+  background: #1D2025; color: #C9CDD3; font-size: .85rem;
 }
-.janela-barra span { width: 10px; height: 10px; border-radius: 50%; background: var(--linha); }
-.janela-barra b { margin-left: .6rem; font-weight: 600; color: var(--texto-suave); }
-/* A tabela colorida: grade de 35 colunas (rotação) por 19 linhas (carga) */
-.tabela-mini {
-  display: grid;
-  grid-template-columns: repeat(35, 1fr);
-  gap: 1px;
-  padding: 10px;
-}
-.tabela-mini i { display: block; aspect-ratio: 1 / .62; border-radius: 1px; }
-/* Célula "ativa": acompanha o ponto do mapa 3D */
+.janela-barra span { width: 10px; height: 10px; border-radius: 50%; background: #3A3E45; }
+.janela-barra span:first-child { background: var(--vermelho); }
+.janela-barra b { margin-left: .5rem; font-weight: 600; }
+.tabela-mini { display: grid; gap: 1px; padding: 10px; }
+.tabela-mini i { display: block; aspect-ratio: 1 / .7; border-radius: 1px; }
 .tabela-mini i.ativa { outline: 2px solid #fff; outline-offset: -1px; position: relative; z-index: 1; }
 
 /* ---------- Downloads ---------- */
-.secao-downloads { position: relative; }
-.bloco-download + .bloco-download { margin-top: 3.5rem; }
-.bloco-download > h3 { font-size: var(--t-medio); font-weight: 700; margin-bottom: 1rem; }
-
-/* Cada arquivo é uma linha: nome/versão | data | tamanho | botão */
+.bloco-download + .bloco-download { margin-top: 3rem; }
+.bloco-download > h3 { font-size: 1.6rem; margin-bottom: 1rem; }
 .arquivo {
-  display: grid;
-  grid-template-columns: minmax(0, 2.2fr) 1fr .8fr auto;
-  gap: 1rem; align-items: center;
-  padding: 1rem 0;
-  border-top: 1px solid var(--linha);
+  display: grid; grid-template-columns: minmax(0, 2.2fr) 1fr .8fr auto; gap: 1rem; align-items: center;
+  background: #fff; border: 1px solid var(--cinza-linha); border-radius: 6px;
+  padding: 1rem 1.3rem; margin-bottom: .6rem;
 }
-.arquivo:last-child { border-bottom: 1px solid var(--linha); }
 .arquivo-nome { font-weight: 600; }
-.arquivo-nome small { display: block; font-weight: 400; color: var(--texto-suave); font-size: var(--t-pequeno); }
+.arquivo-nome small { display: block; font-weight: 400; color: var(--texto-suave); font-size: .875rem; }
 .arquivo-dado { color: var(--texto-suave); font-size: .95rem; font-variant-numeric: tabular-nums; }
-.arquivo .botao { padding: .55rem 1.1rem; font-size: .95rem; }
-
-/* Versão atual do firmware: destacada com a faixa de calor à esquerda */
-.arquivo-atual {
-  background: var(--painel);
-  border: 0;
-  padding: 1.3rem 1.3rem 1.3rem 1.6rem;
-  position: relative;
-}
-.arquivo-atual::before {
-  content: ""; position: absolute; left: 0; top: 0; bottom: 0; width: 4px;
-  background: linear-gradient(180deg, var(--calor-6), var(--calor-4), var(--calor-2));
-}
+.arquivo .botao { font-size: 1rem; padding: .5rem 1.3rem; }
+/* versão atual: borda vermelha à esquerda */
+.arquivo-atual { border-left: 6px solid var(--vermelho); }
 .selo-atual {
-  display: inline-block; margin-left: .5rem; padding: .05rem .5rem;
-  font-size: .78rem; font-weight: 600; border-radius: 3px;
-  background: var(--ambar); color: var(--fundo); vertical-align: middle;
+  display: inline-block; margin-left: .5rem; padding: 0 .5rem; vertical-align: middle;
+  background: var(--vermelho); color: #fff; font-size: .75rem; font-weight: 600; border-radius: 3px;
 }
-/* Lista "o que mudou" embaixo de cada versão */
-.novidades {
-  grid-column: 1 / -1;
-  margin: 0; padding-left: 1.2rem;
-  color: var(--texto-suave); font-size: .95rem;
-}
+.novidades { grid-column: 1 / -1; margin: 0; padding-left: 1.2rem; color: var(--texto-suave); font-size: .95rem; }
 
-/* Versões anteriores (abre e fecha ao clicar) */
-.anteriores { margin-top: 1rem; }
-.anteriores summary {
-  cursor: pointer; padding: .6rem 0; color: var(--texto); font-weight: 500;
-  list-style: none;
-}
+.anteriores { margin-top: .6rem; }
+.anteriores summary { cursor: pointer; padding: .5rem 0; font-weight: 600; list-style: none; }
 .anteriores summary::-webkit-details-marker { display: none; }
-.anteriores summary::before {
-  content: "+"; display: inline-block; width: 1.2rem; color: var(--ambar); font-weight: 700;
-  transition: transform .2s;
-}
+.anteriores summary::before { content: "+"; display: inline-block; width: 1.2rem; color: var(--vermelho); font-weight: 700; transition: transform .2s; }
 .anteriores[open] summary::before { transform: rotate(45deg); }
-.vazio { color: var(--texto-suave); padding: .6rem 0; margin: 0; }
+.vazio { color: var(--texto-suave); margin: .3rem 0 0; }
 
-/* Passo a passo da atualização */
 .como-atualizar {
-  margin-top: 2.2rem; padding: 1.6rem 1.8rem;
-  border: 1px solid var(--linha); border-radius: 4px;
+  margin-top: 2rem; padding: 1.6rem 1.8rem; background: #fff;
+  border: 1px solid var(--cinza-linha); border-radius: 6px;
 }
-.como-atualizar h4 { font-size: 1.35rem; margin-bottom: .8rem; }
-.como-atualizar ol { margin: 0; padding-left: 1.3rem; }
+.como-atualizar h4 { font-size: 1.4rem; margin-bottom: .8rem; }
+.como-atualizar ol { margin: 0; padding-left: 1.4rem; }
 .como-atualizar li { padding: .25rem 0; }
-.como-atualizar li::marker { color: var(--ambar); font-weight: 700; }
+.como-atualizar li::marker { color: var(--vermelho); font-weight: 700; }
 
-/* ---------- Onde comprar ---------- */
-.secao-comprar .comprar-grade {
-  display: grid; grid-template-columns: 1.3fr 1fr; gap: 2rem; align-items: center;
-}
-.secao-comprar .comprar-grade p { font-size: 1.25rem; margin: 0; max-width: 34rem; }
-.parceiro { color: var(--texto-suave); margin: 2.5rem 0 0; }
+/* ---------- Onde comprar (faixa vermelha) ---------- */
+.comprar { display: grid; grid-template-columns: 1.4fr 1fr; gap: 2rem; align-items: center; }
+.comprar h2 { font-size: clamp(2.2rem, 4vw, 3.2rem); margin-bottom: .8rem; }
+.comprar p { margin: 0; max-width: 36rem; font-size: 1.15rem; }
+.comprar .acoes { justify-content: flex-end; }
 
 /* ---------- Suporte ---------- */
-.contatos {
-  display: grid; grid-template-columns: repeat(4, 1fr); gap: 2rem;
-  margin: 0 0 2.5rem;
-}
-.contatos dt { color: var(--texto-suave); font-size: .9rem; margin-bottom: .3rem; }
-.contatos dd { margin: 0; font-weight: 500; overflow-wrap: anywhere; }
-.secao-suporte .intro { margin: 0; }
+.contatos { display: grid; grid-template-columns: repeat(4, 1fr); gap: 2rem; margin: 0 0 2.5rem; }
+.contatos dt { color: var(--texto-suave); font-size: .9rem; margin-bottom: .2rem; }
+.contatos dd { margin: 0; font-weight: 600; overflow-wrap: anywhere; }
+#suporte .intro { margin: 0; }
 
 /* ---------- Rodapé ---------- */
-.rodape {
-  max-width: var(--largura-max); margin: 0 auto;
-  padding: 2rem clamp(1rem, 5vw, 3rem) 3rem;
-  border-top: 1px solid var(--linha);
-  display: flex; justify-content: space-between; align-items: center; gap: 1rem; flex-wrap: wrap;
-  color: var(--texto-suave); font-size: var(--t-pequeno);
-}
+.rodape { background: var(--preto); color: var(--texto-escuro-suave); padding: 2.5rem 0; font-size: .9rem; }
+.rodape-dentro { display: flex; align-items: center; justify-content: space-between; gap: 1.5rem; flex-wrap: wrap; }
+.rodape-dentro img { height: 30px; width: auto; }
+.rodape-menu { display: flex; gap: 1.5rem; flex-wrap: wrap; }
+.rodape-menu a { color: #fff; text-decoration: none; }
+.rodape-menu a:hover { color: var(--vermelho); }
 .rodape p { margin: 0; }
-.marca-pequena .marca-gt { font-size: 1.4rem; }
-.marca-pequena .marca-nome { font-size: 1.15rem; }
+
+/* ---------- WhatsApp flutuante ---------- */
+.whats-flutuante {
+  position: fixed; right: 22px; bottom: 22px; z-index: 150;
+  width: 60px; height: 60px; border-radius: 50%; background: #25D366;
+  display: grid; place-items: center; box-shadow: 0 8px 24px rgba(0,0,0,.35);
+  transition: transform .15s;
+}
+.whats-flutuante:hover { transform: scale(1.08); }
+.whats-flutuante svg { width: 32px; height: 32px; }
 
 /* =====================================================================
-   CELULAR E TABLET
+   TELAS MENORES
    ===================================================================== */
+@media (max-width: 1080px) {
+  .banner-dentro { grid-template-columns: 1fr 1fr; }
+  .destaques { grid-column: 1 / -1; grid-template-columns: repeat(2, 1fr); }
+}
 @media (max-width: 900px) {
-  .produto { grid-template-columns: 1fr; }
+  .produto, .comprar { grid-template-columns: 1fr; }
   .produto-invertido .produto-visual { order: 0; }
-  .secao-comprar .comprar-grade { grid-template-columns: 1fr; }
+  .comprar .acoes { justify-content: flex-start; }
   .contatos { grid-template-columns: 1fr 1fr; }
 }
-
-@media (max-width: 760px) {
-  /* Menu vira uma gaveta que abre pelo botão */
+@media (max-width: 820px) {
+  /* menu vira gaveta */
   .botao-menu {
-    display: flex; flex-direction: column; justify-content: center; gap: 7px;
-    width: 44px; height: 44px; background: none; border: 0; cursor: pointer; padding: 10px;
+    display: flex; flex-direction: column; justify-content: center; gap: 6px;
+    width: 46px; height: 46px; background: none; border: 0; cursor: pointer; padding: 10px;
   }
-  .botao-menu span { display: block; height: 2px; background: var(--texto); transition: transform .2s; }
-  .botao-menu[aria-expanded="true"] span:first-child { transform: translateY(4.5px) rotate(45deg); }
-  .botao-menu[aria-expanded="true"] span:last-child  { transform: translateY(-4.5px) rotate(-45deg); }
-
+  .botao-menu span { display: block; height: 3px; background: #fff; transition: transform .2s, opacity .2s; }
+  .botao-menu[aria-expanded="true"] span:nth-child(1) { transform: translateY(9px) rotate(45deg); }
+  .botao-menu[aria-expanded="true"] span:nth-child(2) { opacity: 0; }
+  .botao-menu[aria-expanded="true"] span:nth-child(3) { transform: translateY(-9px) rotate(-45deg); }
   .menu {
-    position: fixed; top: var(--altura-topo); left: 0; right: 0;
-    flex-direction: column; align-items: flex-start; gap: 0;
-    background: var(--fundo); border-bottom: 1px solid var(--linha);
-    padding: .5rem 1.2rem 1.4rem;
+    position: absolute; top: var(--altura-topo); left: 0; right: 0;
+    flex-direction: column; align-items: stretch; gap: 0;
+    background: var(--preto); padding: .5rem 1.2rem 1.4rem; border-bottom: 3px solid var(--vermelho);
     display: none;
   }
   .menu.aberto { display: flex; }
-  .menu > a { padding: .85rem 0; width: 100%; border-bottom: 1px solid var(--linha); font-size: 1.1rem; }
-  .idiomas { margin-top: 1rem; }
+  .menu > a { padding: .9rem 0; border-bottom: 1px solid #23262B; font-size: 1.3rem; }
+  .idiomas { margin: 1rem 0 0; }
 
-  /* Na abertura, o texto vai para cima e a leitura fica embaixo */
-  .abertura { align-items: start; padding-top: calc(var(--altura-topo) + 2.5rem); }
-  .leitura { left: 1rem; right: auto; bottom: 3.2rem; gap: 1.5rem; }
-  .leitura div { text-align: left; }
-  .leitura dd { font-size: 2rem; }
-
+  .banner-dentro { grid-template-columns: 1fr; padding-top: 2.5rem; }
+  .banner-produto { order: 2; }
+  .destaques { order: 3; grid-template-columns: 1fr; }
+  .ecu { transform: none; }
+}
+@media (max-width: 640px) {
+  .marca img { height: 30px; }
   .arquivo { grid-template-columns: 1fr auto; }
   .arquivo-dado { grid-row: 2; }
-  .arquivo .botao { grid-row: 1 / span 2; grid-column: 2; align-self: center; }
+  .arquivo .botao { grid-row: 1 / span 2; grid-column: 2; }
   .contatos { grid-template-columns: 1fr; gap: 1.2rem; }
+  .whats-flutuante { width: 54px; height: 54px; right: 16px; bottom: 16px; }
 }
-
-/* Quem pediu ao sistema "reduzir movimento": sem rolagem animada */
 @media (prefers-reduced-motion: reduce) {
   html { scroll-behavior: auto; }
   * { transition: none !important; }
