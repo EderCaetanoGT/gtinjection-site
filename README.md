@@ -5,3 +5,4 @@ Site oficial da GT Injection, publicado em https://gtinjection.com.br
 - Para lançar uma versão nova de firmware, do GTmanager ou de um manual, edite o arquivo js/downloads.js
 - Os arquivos para download ficam na pasta downloads/
 - Cada commit neste repositório publica o site automaticamente na KingHost
+- Publicação ativada
