@@ -30,7 +30,7 @@
   --fonte-texto:  "Barlow", "Segoe UI", Roboto, sans-serif;
 
   --largura-max: 1240px;
-  --altura-topo: 76px;
+  --altura-topo: 88px;
 }
 
 /* ---------- Base ---------- */
@@ -71,7 +71,8 @@ h1, h2, h3, h4 {
   padding: 0 clamp(1rem, 4vw, 2.5rem);
   display: flex; align-items: center; justify-content: space-between; gap: 2rem;
 }
-.marca img { height: 36px; width: auto; image-rendering: auto; }
+/* logo em vetor (SVG): pode crescer sem perder nitidez */
+.marca img { height: 52px; width: auto; }
 
 .menu { display: flex; align-items: center; gap: clamp(1rem, 2.6vw, 2.4rem); }
 .menu > a {
@@ -179,7 +180,7 @@ h1, h2, h3, h4 {
 .painel .t-rotulo { font-size: 14px; fill: var(--texto-escuro-suave); letter-spacing: .08em; }
 .painel .t-valor { font-size: 28px; font-weight: 700; font-style: italic; }
 #arcoRpm { transition: stroke-dashoffset .25s linear; }
-.ecu-logo { position: absolute; bottom: 9px; left: 50%; transform: translateX(-50%); height: 20px; width: auto; }
+.ecu-logo { position: absolute; bottom: 7px; left: 50%; transform: translateX(-50%); height: 24px; width: auto; }
 /* pedestal embaixo da ECU */
 .ecu-base {
   width: 78%; height: 46px; margin-top: -6px; border-radius: 50%;
@@ -330,7 +331,7 @@ h1, h2, h3, h4 {
 /* ---------- Rodapé ---------- */
 .rodape { background: var(--preto); color: var(--texto-escuro-suave); padding: 2.5rem 0; font-size: .9rem; }
 .rodape-dentro { display: flex; align-items: center; justify-content: space-between; gap: 1.5rem; flex-wrap: wrap; }
-.rodape-dentro img { height: 30px; width: auto; }
+.rodape-dentro img { height: 40px; width: auto; }
 .rodape-menu { display: flex; gap: 1.5rem; flex-wrap: wrap; }
 .rodape-menu a { color: #fff; text-decoration: none; }
 .rodape-menu a:hover { color: var(--vermelho); }
@@ -385,7 +386,7 @@ h1, h2, h3, h4 {
   .ecu { transform: none; }
 }
 @media (max-width: 640px) {
-  .marca img { height: 30px; }
+  .marca img { height: 38px; }
   .arquivo { grid-template-columns: 1fr auto; }
   .arquivo-dado { grid-row: 2; }
   .arquivo .botao { grid-row: 1 / span 2; grid-column: 2; }
