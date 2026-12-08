@@ -8,3 +8,4 @@ Site oficial da GT Injection, publicado em https://gtinjection.com.br
 - Publicação ativada
 Teste 2
 - Teste de publicação automática (dez/2026)
+- Teste 3: chave SSH nova da KingHost
