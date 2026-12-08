@@ -6,3 +6,4 @@ Site oficial da GT Injection, publicado em https://gtinjection.com.br
 - Os arquivos para download ficam na pasta downloads/
 - Cada commit neste repositório publica o site automaticamente na KingHost
 - Publicação ativada
+Teste 2
