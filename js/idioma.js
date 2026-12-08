@@ -1,0 +1,274 @@
+/* =====================================================================
+   idioma.js — textos do site em português, inglês e espanhol
+   ---------------------------------------------------------------------
+   Como funciona:
+   - No index.html, cada texto traduzível tem data-i18n="chave".
+   - Aqui, TEXTOS.pt / TEXTOS.en / TEXTOS.es guardam o texto de cada chave.
+   - Ao clicar em PT / EN / ES, trocarIdioma() substitui os textos.
+   - O idioma escolhido fica guardado no navegador do visitante, para a
+     próxima visita já abrir no mesmo idioma.
+   - Na primeira visita, usa o idioma do navegador (se for en ou es).
+
+   Para mudar um texto: altere aqui nos 3 idiomas. O português também
+   está escrito no index.html (é o que aparece se o JavaScript falhar).
+   ===================================================================== */
+
+const TEXTOS = {
+  pt: {
+    pular: "Pular para o conteúdo",
+    abrirMenu: "Abrir menu",
+    menuProdutos: "Produtos",
+    menuDownloads: "Downloads",
+    menuComprar: "Onde comprar",
+    menuSuporte: "Suporte",
+    titulo: "Cada ponto do mapa, sob o seu controle.",
+    subtitulo: "ECU de injeção programável com ajuste em tempo real, com o motor funcionando. Projetada e fabricada no Brasil pela GT Injection.",
+    verEcu: "Conhecer a ECU",
+    irDownloads: "Baixar GTmanager e firmware",
+    arraste: "Arraste para girar o mapa",
+    produtosTitulo: "Produtos",
+    ecuNome: "ECU GT Injection 68 pinos",
+    ecuDesc: "Módulo de injeção e ignição programável. Todos os ajustes — mapas, configuração de cilindros, bobinas e roda fônica — podem ser feitos com o motor em funcionamento, direto na tela da ECU ou pelo GTmanager.",
+    fProcessador: "Processador",
+    fProcessadorV: "ARM Cortex-M7 de 216 MHz",
+    fMapa: "Mapa de injeção",
+    fMapaV: "38 × 35 pontos, 16 bits por ponto",
+    fResolucao: "Resolução do tempo de injeção",
+    fTela: "Tela",
+    fTelaV: "Colorida, sensível ao toque",
+    fConector: "Conector",
+    fConectorV: "68 pinos",
+    fUsb: "Comunicação",
+    fUsbV: "USB com o GTmanager",
+    fIdiomas: "Idiomas",
+    fIdiomasV: "Português, inglês e espanhol",
+    janelaAria: "Ilustração da tabela de injeção no GTmanager",
+    gtmDesc: "Programa para Windows que conversa com a ECU pela porta USB. Com ele você edita os mapas no computador, salva e compara ajustes e atualiza o firmware da ECU.",
+    gtm1: "Edição dos mapas com o motor funcionando",
+    gtm2: "Salvar e abrir ajustes no computador",
+    gtm3: "Atualização do firmware da ECU pelo USB",
+    gtm4: "Disponível em português, inglês e espanhol",
+    baixarGtm: "Baixar o GTmanager",
+    downloadsTitulo: "Downloads",
+    downloadsIntro: "Use sempre o GTmanager e o firmware mais recentes. Cada versão de firmware indica a versão mínima do GTmanager necessária para gravá-la.",
+    dlGtm: "GTmanager para Windows",
+    dlFirmware: "Firmware da ECU 68 pinos",
+    dlManuais: "Manuais e diagramas",
+    anteriores: "Versões anteriores",
+    semAnteriores: "Ainda não há versões anteriores.",
+    comoTitulo: "Como atualizar o firmware",
+    como1: "Baixe o GTmanager e o firmware mais recentes desta página.",
+    como2: "Salve uma cópia do ajuste atual da ECU no GTmanager.",
+    como3: "Ligue a ECU ao computador pelo cabo USB, com o motor desligado.",
+    como4: "No GTmanager, escolha atualizar o firmware e selecione o arquivo baixado.",
+    como5: "Aguarde o fim da gravação sem desligar a ECU nem o cabo. O programa e as telas são gravados juntos.",
+    versao: "Versão",
+    atual: "atual",
+    baixar: "Baixar",
+    requer: "Requer GTmanager",
+    ouSuperior: "ou superior",
+    comprarTitulo: "Onde comprar",
+    comprarTexto: "Vendemos direto da fábrica e por oficinas parceiras. Fale com a gente para saber o preço, o prazo e a oficina parceira mais próxima de você.",
+    whats: "Falar pelo WhatsApp",
+    email: "Enviar e-mail",
+    parceiro: "Tem uma oficina e quer revender a GT Injection? Escreva para contato@gtinjection.com.br.",
+    suporteTitulo: "Suporte",
+    cTecnico: "Suporte técnico",
+    cComercial: "Comercial",
+    cHorario: "Horário",
+    cHorarioV: "Segunda a sexta, das 8h às 18h",
+    suporteDica: "Ao pedir suporte, informe a versão do firmware e do GTmanager e, se possível, envie o arquivo de ajuste salvo no GTmanager.",
+    direitos: "Todos os direitos reservados."
+  },
+
+  en: {
+    pular: "Skip to content",
+    abrirMenu: "Open menu",
+    menuProdutos: "Products",
+    menuDownloads: "Downloads",
+    menuComprar: "Where to buy",
+    menuSuporte: "Support",
+    titulo: "Every point on the map, under your control.",
+    subtitulo: "Programmable fuel injection ECU with real-time tuning while the engine runs. Designed and built in Brazil by GT Injection.",
+    verEcu: "See the ECU",
+    irDownloads: "Download GTmanager and firmware",
+    arraste: "Drag to rotate the map",
+    produtosTitulo: "Products",
+    ecuNome: "GT Injection 68-pin ECU",
+    ecuDesc: "Programmable injection and ignition module. Every setting — maps, cylinder layout, coils and trigger wheel — can be changed with the engine running, right on the ECU screen or in GTmanager.",
+    fProcessador: "Processor",
+    fProcessadorV: "216 MHz ARM Cortex-M7",
+    fMapa: "Fuel map",
+    fMapaV: "38 × 35 cells, 16 bits per cell",
+    fResolucao: "Injection time resolution",
+    fTela: "Screen",
+    fTelaV: "Color touchscreen",
+    fConector: "Connector",
+    fConectorV: "68 pins",
+    fUsb: "Connection",
+    fUsbV: "USB to GTmanager",
+    fIdiomas: "Languages",
+    fIdiomasV: "Portuguese, English and Spanish",
+    janelaAria: "Illustration of the fuel table in GTmanager",
+    gtmDesc: "Windows software that talks to the ECU over USB. Edit maps on your computer, save and compare tunes, and update the ECU firmware.",
+    gtm1: "Map editing with the engine running",
+    gtm2: "Save and open tunes on your computer",
+    gtm3: "ECU firmware updates over USB",
+    gtm4: "Available in Portuguese, English and Spanish",
+    baixarGtm: "Download GTmanager",
+    downloadsTitulo: "Downloads",
+    downloadsIntro: "Always use the latest GTmanager and firmware. Each firmware version lists the minimum GTmanager version needed to install it.",
+    dlGtm: "GTmanager for Windows",
+    dlFirmware: "68-pin ECU firmware",
+    dlManuais: "Manuals and diagrams",
+    anteriores: "Previous versions",
+    semAnteriores: "No previous versions yet.",
+    comoTitulo: "How to update the firmware",
+    como1: "Download the latest GTmanager and firmware from this page.",
+    como2: "Save a copy of the ECU's current tune in GTmanager.",
+    como3: "Connect the ECU to your computer with the USB cable, engine off.",
+    como4: "In GTmanager, choose to update the firmware and select the downloaded file.",
+    como5: "Wait for the update to finish without turning off the ECU or unplugging the cable. The program and the screens are written together.",
+    versao: "Version",
+    atual: "latest",
+    baixar: "Download",
+    requer: "Requires GTmanager",
+    ouSuperior: "or newer",
+    comprarTitulo: "Where to buy",
+    comprarTexto: "We sell direct from the factory and through partner shops. Contact us for pricing, lead time and the partner shop closest to you.",
+    whats: "Chat on WhatsApp",
+    email: "Send an email",
+    parceiro: "Run a shop and want to resell GT Injection? Write to contato@gtinjection.com.br.",
+    suporteTitulo: "Support",
+    cTecnico: "Technical support",
+    cComercial: "Sales",
+    cHorario: "Hours",
+    cHorarioV: "Monday to Friday, 8 am to 6 pm (Brasília time)",
+    suporteDica: "When asking for support, tell us your firmware and GTmanager versions and, if possible, send the tune file saved in GTmanager.",
+    direitos: "All rights reserved."
+  },
+
+  es: {
+    pular: "Saltar al contenido",
+    abrirMenu: "Abrir menú",
+    menuProdutos: "Productos",
+    menuDownloads: "Descargas",
+    menuComprar: "Dónde comprar",
+    menuSuporte: "Soporte",
+    titulo: "Cada punto del mapa, bajo tu control.",
+    subtitulo: "ECU de inyección programable con ajuste en tiempo real, con el motor en marcha. Diseñada y fabricada en Brasil por GT Injection.",
+    verEcu: "Conocer la ECU",
+    irDownloads: "Descargar GTmanager y firmware",
+    arraste: "Arrastra para girar el mapa",
+    produtosTitulo: "Productos",
+    ecuNome: "ECU GT Injection de 68 pines",
+    ecuDesc: "Módulo de inyección y encendido programable. Todos los ajustes — mapas, configuración de cilindros, bobinas y rueda fónica — se pueden hacer con el motor en marcha, directo en la pantalla de la ECU o en el GTmanager.",
+    fProcessador: "Procesador",
+    fProcessadorV: "ARM Cortex-M7 de 216 MHz",
+    fMapa: "Mapa de inyección",
+    fMapaV: "38 × 35 puntos, 16 bits por punto",
+    fResolucao: "Resolución del tiempo de inyección",
+    fTela: "Pantalla",
+    fTelaV: "A color, táctil",
+    fConector: "Conector",
+    fConectorV: "68 pines",
+    fUsb: "Comunicación",
+    fUsbV: "USB con el GTmanager",
+    fIdiomas: "Idiomas",
+    fIdiomasV: "Portugués, inglés y español",
+    janelaAria: "Ilustración de la tabla de inyección en el GTmanager",
+    gtmDesc: "Programa para Windows que se comunica con la ECU por USB. Con él editas los mapas en la computadora, guardas y comparas ajustes y actualizas el firmware de la ECU.",
+    gtm1: "Edición de mapas con el motor en marcha",
+    gtm2: "Guardar y abrir ajustes en la computadora",
+    gtm3: "Actualización del firmware de la ECU por USB",
+    gtm4: "Disponible en portugués, inglés y español",
+    baixarGtm: "Descargar el GTmanager",
+    downloadsTitulo: "Descargas",
+    downloadsIntro: "Usa siempre el GTmanager y el firmware más recientes. Cada versión de firmware indica la versión mínima del GTmanager necesaria para grabarla.",
+    dlGtm: "GTmanager para Windows",
+    dlFirmware: "Firmware de la ECU de 68 pines",
+    dlManuais: "Manuales y diagramas",
+    anteriores: "Versiones anteriores",
+    semAnteriores: "Todavía no hay versiones anteriores.",
+    comoTitulo: "Cómo actualizar el firmware",
+    como1: "Descarga el GTmanager y el firmware más recientes de esta página.",
+    como2: "Guarda una copia del ajuste actual de la ECU en el GTmanager.",
+    como3: "Conecta la ECU a la computadora con el cable USB, con el motor apagado.",
+    como4: "En el GTmanager, elige actualizar el firmware y selecciona el archivo descargado.",
+    como5: "Espera a que termine la grabación sin apagar la ECU ni desconectar el cable. El programa y las pantallas se graban juntos.",
+    versao: "Versión",
+    atual: "actual",
+    baixar: "Descargar",
+    requer: "Requiere GTmanager",
+    ouSuperior: "o superior",
+    comprarTitulo: "Dónde comprar",
+    comprarTexto: "Vendemos directo de fábrica y a través de talleres asociados. Contáctanos para conocer el precio, el plazo y el taller asociado más cercano.",
+    whats: "Hablar por WhatsApp",
+    email: "Enviar correo",
+    parceiro: "¿Tienes un taller y quieres revender GT Injection? Escribe a contato@gtinjection.com.br.",
+    suporteTitulo: "Soporte",
+    cTecnico: "Soporte técnico",
+    cComercial: "Ventas",
+    cHorario: "Horario",
+    cHorarioV: "Lunes a viernes, de 8 a 18 h (hora de Brasilia)",
+    suporteDica: "Al pedir soporte, indica la versión del firmware y del GTmanager y, si puedes, envía el archivo de ajuste guardado en el GTmanager.",
+    direitos: "Todos los derechos reservados."
+  }
+};
+
+/* Idioma atual (começa em português). Outros scripts leem esta variável. */
+let idiomaAtual = "pt";
+
+/* Atributo lang da página para cada idioma (ajuda leitores de tela e o Google) */
+const LANG_HTML = { pt: "pt-BR", en: "en", es: "es" };
+
+/* Devolve o texto de uma chave no idioma atual.
+   Se faltar a tradução, usa o português para não deixar buraco. */
+function t(chave) {
+  return (TEXTOS[idiomaAtual] && TEXTOS[idiomaAtual][chave]) || TEXTOS.pt[chave] || chave;
+}
+
+/* Troca todos os textos da página para o idioma pedido */
+function trocarIdioma(lang) {
+  if (!TEXTOS[lang]) lang = "pt";
+  idiomaAtual = lang;
+  document.documentElement.lang = LANG_HTML[lang];
+
+  // Textos visíveis
+  document.querySelectorAll("[data-i18n]").forEach(el => {
+    el.textContent = t(el.dataset.i18n);
+  });
+  // Textos lidos só por leitores de tela (aria-label)
+  document.querySelectorAll("[data-i18n-aria]").forEach(el => {
+    el.setAttribute("aria-label", t(el.dataset.i18nAria));
+  });
+  // Marca qual botão PT/EN/ES está ativo
+  document.querySelectorAll(".idiomas button").forEach(b => {
+    b.setAttribute("aria-pressed", String(b.dataset.lang === lang));
+  });
+
+  // Guarda a escolha no navegador. O try/catch evita erro em navegadores
+  // que bloqueiam esse armazenamento (ex.: modo privado de alguns celulares).
+  try { localStorage.setItem("gt-idioma", lang); } catch (e) {}
+
+  // Avisa os outros scripts (a lista de downloads precisa se refazer)
+  document.dispatchEvent(new CustomEvent("idiomaTrocado", { detail: lang }));
+}
+
+/* Descobre o idioma inicial: escolha salva > idioma do navegador > português */
+function idiomaInicial() {
+  try {
+    const salvo = localStorage.getItem("gt-idioma");
+    if (salvo && TEXTOS[salvo]) return salvo;
+  } catch (e) {}
+  const nav = (navigator.language || "pt").slice(0, 2).toLowerCase();
+  return TEXTOS[nav] ? nav : "pt";
+}
+
+/* Liga os botões PT/EN/ES */
+document.querySelectorAll(".idiomas button").forEach(b => {
+  b.addEventListener("click", () => trocarIdioma(b.dataset.lang));
+});
+
+/* Aplica o idioma inicial assim que a página carrega */
+idiomaAtual = idiomaInicial();
