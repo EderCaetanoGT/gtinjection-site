@@ -10,3 +10,4 @@ Teste 2
 - Teste de publicação automática (dez/2026)
 - Teste 3: chave SSH nova da KingHost
 - Teste 4: integração recriada na KingHost
+- Teste 5: integração reativada com a chave nova
