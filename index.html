@@ -36,7 +36,7 @@
 
   <!-- O "?v=" no fim dos arquivos abaixo é a versão. Ao trocar o número,
        o navegador é obrigado a baixar o arquivo novo em vez de usar a cópia guardada (cache). -->
-  <link rel="stylesheet" href="css/estilo.css?v=20261211b">
+  <link rel="stylesheet" href="css/estilo.css?v=20261211c">
 </head>
 <body>
 
@@ -109,29 +109,9 @@
           </div>
         </div>
 
-        <!-- Ilustração da ECU: corpo preto + tela com mostradores animados -->
+        <!-- Foto real da ECU (substitui o desenho animado da tela) -->
         <div class="banner-produto">
-          <div class="ecu" role="img" data-i18n-aria="ecuAria" aria-label="Ilustração da ECU GT Injection com a tela ligada">
-            <div class="ecu-tela">
-              <svg viewBox="0 0 400 230" class="painel" aria-hidden="true">
-                <!-- arco do conta-giros (fundo cinza + parte vermelha animada) -->
-                <path d="M40 190 A160 160 0 0 1 360 190" fill="none" stroke="#2A2D33" stroke-width="18"/>
-                <path id="arcoRpm" d="M40 190 A160 160 0 0 1 360 190" fill="none" stroke="#E10600" stroke-width="18" stroke-dasharray="503" stroke-dashoffset="300"/>
-                <!-- número grande de rotação -->
-                <text id="telaRpm" x="200" y="150" text-anchor="middle" class="t-grande">4300</text>
-                <text x="200" y="172" text-anchor="middle" class="t-pequeno">RPM</text>
-                <!-- leituras laterais -->
-                <text x="18" y="40" class="t-rotulo">MAP</text>
-                <text id="telaMap" x="18" y="64" class="t-valor">1.20</text>
-                <text x="382" y="40" text-anchor="end" class="t-rotulo">LAMBDA</text>
-                <text id="telaLambda" x="382" y="64" text-anchor="end" class="t-valor">0.86</text>
-                <text x="18" y="218" class="t-rotulo">TPS 100%</text>
-                <text x="382" y="218" text-anchor="end" class="t-rotulo">ÁGUA 88°C</text>
-              </svg>
-            </div>
-            <img class="ecu-logo" src="img/logo-gtinjection.png" alt="" width="115" height="24">
-          </div>
-          <div class="ecu-base" aria-hidden="true"></div>
+          <img class="banner-foto" src="img/ecu-gtinjection.webp?v=20261211c" alt="ECU GT Injection 68 pinos" width="1000" height="733">
         </div>
 
         <!-- Destaques à direita (no celular vão para baixo) -->
@@ -154,7 +134,7 @@
           <a class="cartao" href="#ecu">
             <div class="cartao-imagem cartao-escuro">
               <!-- foto real da ECU (recortada, fundo transparente, com o logo na moldura) -->
-              <img class="cartao-foto" src="img/ecu-gtinjection.webp?v=20261211b" alt="ECU GT Injection 68 pinos" loading="lazy">
+              <img class="cartao-foto" src="img/ecu-gtinjection.webp?v=20261211c" alt="ECU GT Injection 68 pinos" loading="lazy">
             </div>
             <div class="cartao-texto">
               <h3 data-i18n="ecuNome">ECU GT Injection 68 pinos</h3>
@@ -166,7 +146,7 @@
           <a class="cartao" href="#gtmanager">
             <div class="cartao-imagem cartao-escuro">
               <!-- tela real do GTmanager (mapa de injeção da bancada A) -->
-              <img class="cartao-foto cartao-print" src="img/gtmanager-tela.webp?v=20261211b" alt="Tela do GTmanager com o mapa de injeção" loading="lazy">
+              <img class="cartao-foto cartao-print" src="img/gtmanager-tela.webp?v=20261211c" alt="Tela do GTmanager com o mapa de injeção" loading="lazy">
             </div>
             <div class="cartao-texto">
               <h3>GTmanager</h3>
@@ -322,8 +302,8 @@
     <svg viewBox="0 0 32 32" aria-hidden="true"><path fill="#fff" d="M16 3a13 13 0 0 0-11.2 19.6L3 29l6.6-1.7A13 13 0 1 0 16 3Zm0 23.6a10.6 10.6 0 0 1-5.4-1.5l-.4-.2-3.9 1 1-3.8-.2-.4A10.6 10.6 0 1 1 16 26.6Zm5.8-7.9c-.3-.2-1.9-.9-2.2-1s-.5-.2-.7.2-.8 1-1 1.2-.4.2-.7 0a8.7 8.7 0 0 1-4.3-3.8c-.3-.6.3-.5.9-1.7.1-.2 0-.4 0-.5l-1-2.4c-.3-.6-.5-.5-.7-.5h-.6a1.2 1.2 0 0 0-.9.4 3.6 3.6 0 0 0-1.1 2.7 6.3 6.3 0 0 0 1.3 3.3 14.4 14.4 0 0 0 5.5 4.9c2 .9 2.8.9 3.9.8a3.3 3.3 0 0 0 2.1-1.5 2.7 2.7 0 0 0 .2-1.5c-.1-.2-.3-.3-.5-.4Z"/></svg>
   </a>
 
-  <script src="js/downloads.js?v=20261211b"></script>
-  <script src="js/idioma.js?v=20261211b"></script>
-  <script src="js/site.js?v=20261211b"></script>
+  <script src="js/downloads.js?v=20261211c"></script>
+  <script src="js/idioma.js?v=20261211c"></script>
+  <script src="js/site.js?v=20261211c"></script>
 </body>
 </html>
