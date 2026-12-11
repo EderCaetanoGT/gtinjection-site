@@ -235,6 +235,16 @@ h1, h2, h3, h4 {
   font-family: var(--fonte-titulo); font-weight: 700; font-style: italic; text-transform: uppercase;
   color: var(--vermelho); letter-spacing: .04em;
 }
+/* foto real dentro do cartão de produto: ocupa o espaço sem deformar */
+.cartao-foto {
+  display: block; width: auto; height: auto; max-width: 100%; max-height: 210px; object-fit: contain;
+  filter: drop-shadow(0 14px 22px rgba(0,0,0,.6)); /* sombra para "descolar" do fundo */
+}
+/* print do GTmanager: cantos arredondados e borda fina, como uma janela */
+.cartao-print {
+  filter: none; border-radius: 4px; border: 1px solid rgba(255,255,255,.12);
+  box-shadow: 0 14px 30px rgba(0,0,0,.6);
+}
 /* miniatura da ECU dentro do cartão */
 .ecu-mini { max-width: 280px; transform: none; padding: 12px 12px 22px; border-radius: 18px; }
 .ecu-mini .ecu-tela { display: grid; place-items: center; }
