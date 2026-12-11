@@ -15,7 +15,7 @@
 
 const TEXTOS = {
   pt: {
-    aviso: "Novo firmware disponível para a ECU 68 pinos — baixe na área de downloads",
+    aviso: "Novo firmware disponível para a ECU 68 pinos — baixe já na área de downloads",
     bannerLinha: "ECU 68 pinos",
     bannerT1: "Injeção eletrônica",
     bannerT2: "programável",
@@ -93,7 +93,7 @@ const TEXTOS = {
   },
 
   en: {
-    aviso: "New firmware available for the 68-pin ECU — get it in the downloads area",
+    aviso: "New firmware available for the 68-pin ECU — get it today in the downloads area",
     bannerLinha: "68-pin ECU",
     bannerT1: "Programmable",
     bannerT2: "fuel injection",
@@ -171,7 +171,7 @@ const TEXTOS = {
   },
 
   es: {
-    aviso: "Nuevo firmware disponible para la ECU de 68 pines — descárgalo en el área de descargas",
+    aviso: "Nuevo firmware disponible para la ECU de 68 pines — descárgalo ya en el área de descargas",
     bannerLinha: "ECU de 68 pines",
     bannerT1: "Inyección electrónica",
     bannerT2: "programable",
