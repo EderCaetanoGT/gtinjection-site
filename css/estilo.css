@@ -340,7 +340,7 @@ h1, h2, h3, h4 {
 .comprar .acoes { justify-content: flex-end; }
 
 /* ---------- Suporte ---------- */
-.contatos { display: grid; grid-template-columns: repeat(5, 1fr); /* 5 contatos: técnico, comercial, WhatsApp, Instagram, horário */ gap: 2rem; margin: 0 0 2.5rem; }
+.contatos { display: grid; grid-template-columns: repeat(3, 1fr); /* 6 contatos em 2 linhas de 3: técnico, comercial, WhatsApp, Instagram, YouTube, horário */ gap: 2rem; margin: 0 0 2.5rem; }
 .contatos dt { color: var(--texto-suave); font-size: .9rem; margin-bottom: .2rem; }
 .contatos dd { margin: 0; font-weight: 600; overflow-wrap: anywhere; }
 #suporte .intro { margin: 0; }
