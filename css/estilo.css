@@ -293,7 +293,14 @@ h1, h2, h3, h4 {
 .janela-barra span { width: 10px; height: 10px; border-radius: 50%; background: #3A3E45; }
 .janela-barra span:first-child { background: var(--vermelho); }
 .janela-barra b { margin-left: .5rem; font-weight: 600; }
-/* Réplica da tela "Tabela de ignição RPM X MAP" do GTmanager, no tamanho real do programa
+/* Print real do GTmanager, com borda e sombra de janela */
+.gtm-print { display: block; cursor: zoom-in; }
+.gtm-print img {
+  display: block; width: 100%; height: auto; border-radius: 6px;
+  box-shadow: 0 30px 60px -25px rgba(0,0,0,.45), 0 0 0 1px #C9CDD3;
+}
+
+/* Réplica da tela "Tabela de ignição RPM X MAP" do GTmanager (não usada no momento), no tamanho real do programa
    (letra de 12 px nos números, como no Windows). */
 .gtm-texto { display: grid; grid-template-columns: 1.2fr 1fr; gap: 1rem 4rem; align-items: center; margin-bottom: 2.5rem; }
 .gtm-texto .lista { margin: 0; }
