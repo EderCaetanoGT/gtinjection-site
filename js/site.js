@@ -5,7 +5,7 @@
    2. Lista de downloads (lida de js/downloads.js, no idioma escolhido)
    3. Faíscas vermelhas no banner
    4. Tela animada da ECU (rpm, MAP, lambda subindo e descendo)
-   5. Tabelas coloridas do GTmanager (mapa 32 x 32 de exemplo)
+   5. Tabela de ignição do GTmanager (réplica animada da tela real)
    6. Conector de 68 pinos
    7. Ano no rodapé e idioma inicial
 
@@ -147,52 +147,163 @@
     }
   }
 
-  /* ---------- 5. Tabelas coloridas do GTmanager ----------
-     valorMapa: fórmula de um mapa de injeção de EXEMPLO (não é mapa real).
-     Cresce com a carga e tem um pico no meio da rotação (pico de torque). */
-  function valorMapa(rpmN, cargaN) {
-    const eficiencia = 0.72 + 0.30 * Math.exp(-Math.pow(rpmN - 0.55, 2) / 0.05) - 0.10 * rpmN * rpmN;
-    return 1.1 + 15.5 * Math.pow(cargaN, 1.15) * eficiencia;
-  }
-  const CORES = [[46,109,180],[43,166,160],[155,197,61],[242,193,78],[232,116,59],[215,38,61]];
-  function corCalor(n) {
-    n = Math.min(1, Math.max(0, n)) * (CORES.length - 1);
-    const a = Math.floor(n), b = Math.min(a + 1, CORES.length - 1), f = n - a;
-    return CORES[a].map((c, i) => Math.round(c + (CORES[b][i] - c) * f));
-  }
-  const COLUNAS = 32;                               // mapa real da ECU: 32 x 32
-  const VMAX = valorMapa(0.55, 1);
-  const tabelas = [];
-  document.querySelectorAll(".tabela-mini").forEach(tab => {
-    const linhas = Number(tab.dataset.tabela) || 16; // 32 na seção do GTmanager, 16 no cartão
-    tab.style.gridTemplateColumns = `repeat(${COLUNAS}, 1fr)`;
-    const celulas = [];
-    for (let lin = linhas - 1; lin >= 0; lin--) {   // carga maior em cima, como no software
-      celulas[lin] = [];
-      for (let col = 0; col < COLUNAS; col++) {
-        const [r, g, b] = corCalor(valorMapa(col / (COLUNAS - 1), lin / (linhas - 1)) / VMAX);
-        const c = document.createElement("i");
-        c.style.background = `rgb(${r},${g},${b})`;
-        tab.appendChild(c);
-        celulas[lin][col] = c;
+  /* ---------- 5. Tabela de ignição do GTmanager (réplica da tela real) ----------
+     Monta a "Tabela de ignição RPM X MAP" igual ao programa:
+     - linhas = rotação (8500 em cima até 400 embaixo), colunas = pressão (MAP, em bar)
+     - valores em graus de avanço, com as mesmas cores (verde = pouco avanço, laranja = muito)
+     Animação:
+     - o "ponto de funcionamento" do motor anda pela tabela (borda preta), como no programa
+     - de tempos em tempos um bloco de células é selecionado e ajustado em passos de 0,5°
+     - o visitante pode clicar numa célula e usar − / + (a animação automática pausa um pouco) */
+  const tabGtm = document.getElementById("gtm-tabela");
+  if (tabGtm) {
+    // Eixos iguais aos da tela real
+    const RPMS = [8500, 8000, 7500, 7000, 6500, 6000, 5500, 5000, 4500, 4000, 3500, 3000,
+                  2800, 2600, 2400, 2200, 2000, 1800, 1600, 1400, 1200, 1000, 800, 600, 400];
+    const MAPS = [-1, -.9, -.8, -.7, -.6, -.5, -.4, -.3, -.2, -.1, 0,
+                  .25, .5, .75, 1, 1.25, 1.5, 1.75, 2, 2.25, 2.5];
+    // Avanço com vácuo (MAP <= 0) para cada rotação, copiado do mapa da tela real
+    const BASE = { 3500: 26.6, 3000: 23.3, 2800: 22, 2600: 20.6, 2400: 19.3, 2200: 18, 2000: 16.6,
+                   1800: 15.3, 1600: 14, 1400: 12.6, 1200: 11.3 };
+    function avancoOriginal(rpm, col) {
+      const base = rpm >= 4000 ? 30 : rpm <= 1000 ? 10 : BASE[rpm];
+      const k = col - 10;                              // colunas com pressão positiva (turbo)
+      return k <= 0 ? base : Math.max(5, base - 2 * k); // tira 2° a cada 0,25 bar, mínimo 5°
+    }
+    // Cor da célula: verde (5°) -> amarelo -> laranja (30°), como no GTmanager
+    const PALETA = [[88, 201, 107], [196, 214, 74], [247, 205, 66], [243, 164, 52]];
+    function corAvanco(v) {
+      let n = Math.min(1, Math.max(0, (v - 5) / 25)) * (PALETA.length - 1);
+      const a = Math.floor(Math.min(n, PALETA.length - 1.001)), f = n - a;
+      const c = PALETA[a].map((x, i) => Math.round(x + (PALETA[a + 1][i] - x) * f));
+      return `rgb(${c})`;
+    }
+
+    // Monta a grade: canto + cabeçalho das colunas + linhas com o rpm à esquerda
+    const NC = MAPS.length, NL = RPMS.length;
+    const add = (cls, txt) => { const e = document.createElement("span"); e.className = cls; e.textContent = txt; tabGtm.appendChild(e); return e; };
+    add("gtm-canto", "");
+    MAPS.forEach(m => add("gtm-eixo", m.toFixed(2)));
+    const cel = [];   // cel[linha][coluna] = { e: elemento, v: valor atual, orig: valor original }
+    RPMS.forEach((rpm, l) => {
+      add("gtm-eixo gtm-rpm", rpm);
+      cel[l] = MAPS.map((m, c) => {
+        const orig = avancoOriginal(rpm, c);
+        const e = add("gtm-cel", "");
+        e.dataset.l = l; e.dataset.c = c;
+        return { e, v: orig, orig };
+      });
+    });
+    // Escreve valor e cor de uma célula
+    function pintar(x) {
+      x.e.textContent = x.v.toFixed(1);
+      x.e.style.background = corAvanco(x.v);
+    }
+    cel.flat().forEach(pintar);
+
+    const elRpm = document.getElementById("gtm-rpm");
+    const elPonto = document.getElementById("gtm-ponto");
+    const elDelta = document.getElementById("gtm-delta");
+    let selecao = [];          // células selecionadas para ajuste
+    let pausaAuto = 0;         // até quando a animação automática fica parada (clique do visitante)
+
+    function selecionar(lista) {
+      selecao.forEach(x => x.e.classList.remove("sel"));
+      selecao = lista;
+      selecao.forEach(x => x.e.classList.add("sel"));
+      mostrarDelta();
+    }
+    // Mostra quanto a seleção está diferente do mapa original
+    function mostrarDelta() {
+      if (!selecao.length) { elDelta.textContent = "0.0°"; return; }
+      const d = selecao[0].v - selecao[0].orig;
+      elDelta.textContent = (d > 0 ? "+" : "") + d.toFixed(1) + "°";
+      elDelta.className = d > 0 ? "mais" : d < 0 ? "menos" : "";
+    }
+    // Soma "passo" graus em todas as células selecionadas (limitado de 5° a 40°)
+    function ajustar(passo) {
+      selecao.forEach(x => {
+        x.v = Math.min(40, Math.max(5, Math.round((x.v + passo) * 2) / 2));
+        pintar(x);
+        x.e.classList.remove("piscar"); void x.e.offsetWidth; x.e.classList.add("piscar");
+      });
+      mostrarDelta();
+    }
+
+    // Visitante: clicar numa célula seleciona; − e + ajustam
+    tabGtm.addEventListener("click", ev => {
+      const e = ev.target.closest(".gtm-cel"); if (!e) return;
+      selecionar([cel[e.dataset.l][e.dataset.c]]);
+      pausaAuto = performance.now() + 10000;
+    });
+    document.getElementById("gtm-menos").addEventListener("click", () => { ajustar(-.5); pausaAuto = performance.now() + 10000; });
+    document.getElementById("gtm-mais").addEventListener("click", () => { ajustar(.5); pausaAuto = performance.now() + 10000; });
+
+    // Ponto de funcionamento: rpm e MAP simulados, a célula correspondente ganha borda preta
+    let ativa = null, visivel = true;
+    if ("IntersectionObserver" in window)
+      new IntersectionObserver(en => { visivel = en[0].isIntersecting; }).observe(tabGtm);
+    function linhaDoRpm(rpm) {          // linha com o rpm mais próximo
+      let m = 0;
+      RPMS.forEach((r, i) => { if (Math.abs(r - rpm) < Math.abs(RPMS[m] - rpm)) m = i; });
+      return m;
+    }
+    function colunaDoMap(map) {
+      let m = 0;
+      MAPS.forEach((v, i) => { if (Math.abs(v - map) < Math.abs(MAPS[m] - map)) m = i; });
+      return m;
+    }
+    function moverPonto(t) {
+      // ciclo de acelerada: marcha lenta -> aceleração com turbo -> desacelera
+      const fase = (t % 14) / 14;
+      const n = fase < .12 ? 0 : fase < .55 ? Math.pow((fase - .12) / .43, 1.3) : fase < .62 ? 1 : Math.max(0, 1 - (fase - .62) / .3);
+      const acelerando = fase >= .12 && fase < .62;
+      const rpm = 870 + n * 6400 + Math.sin(t * 9) * 25;
+      const map = fase < .12 ? -.62 + Math.sin(t * 3) * .03
+                : acelerando ? Math.min(2.2, -.4 + n * 2.6) : -.75 + n * .3;
+      const x = cel[linhaDoRpm(rpm)][colunaDoMap(map)];
+      elRpm.textContent = Math.round(rpm);
+      elPonto.textContent = x.v.toFixed(1) + "°";
+      if (x !== ativa) {
+        if (ativa) ativa.e.classList.remove("ativa");
+        x.e.classList.add("ativa"); ativa = x;
       }
     }
-    tabelas.push({ celulas, linhas, ativa: null });
-  });
-  /* Célula acesa percorrendo a tabela (o "ponto de funcionamento" do motor) */
-  if (tabelas.length && !semMovimento) {
-    const inicio = performance.now();
-    setInterval(() => {
-      const t = (performance.now() - inicio) / 1000;
-      const rpmN = Math.min(1, Math.max(0, .5 + .38 * Math.sin(t * .5) + .08 * Math.sin(t * 1.7)));
-      const carN = Math.min(1, Math.max(0, .47 + .3 * Math.sin(t * .37 + 1.1) + .12 * Math.sin(t * 1.3)));
-      for (const tb of tabelas) {
-        const c = tb.celulas[Math.round(carN * (tb.linhas - 1))][Math.round(rpmN * (COLUNAS - 1))];
-        if (c === tb.ativa) continue;
-        if (tb.ativa) tb.ativa.classList.remove("ativa");
-        c.classList.add("ativa"); tb.ativa = c;
-      }
-    }, 120);
+
+    // Ajuste automático: escolhe um bloco perto do ponto, sobe ou desce alguns passos
+    let roteiro = [];        // fila de passos do ajuste em andamento
+    function novoAjuste() {
+      const l0 = Math.max(0, Math.min(NL - 2, linhaDoRpm(1200 + Math.random() * 5000)));
+      const c0 = 11 + Math.floor(Math.random() * 7);   // região com turbo, onde mais se mexe
+      const bloco = [];
+      for (let l = l0; l < l0 + 2; l++) for (let c = c0; c < c0 + 3; c++) bloco.push(cel[l][c]);
+      selecionar(bloco);
+      // se o bloco já foi mexido, volta para o original; senão, mexe ±1 a 1,5°
+      const d = bloco[0].v - bloco[0].orig;
+      const passos = d !== 0 ? Math.round(Math.abs(d) * 2) : 2 + Math.floor(Math.random() * 2);
+      const passo = d !== 0 ? -Math.sign(d) * .5 : (Math.random() < .5 ? .5 : -.5);
+      roteiro = Array(passos).fill(passo);
+    }
+
+    if (semMovimento) {
+      moverPonto(2);              // sem animação: só mostra um ponto fixo
+    } else {
+      const inicio = performance.now();
+      let proximoPasso = 0;
+      setInterval(() => {
+        if (!visivel) return;
+        const agora = performance.now(), t = (agora - inicio) / 1000;
+        moverPonto(t);
+        if (agora < pausaAuto || agora < proximoPasso) return;
+        if (roteiro.length) {                     // um passo do ajuste a cada 0,45 s
+          ajustar(roteiro.shift());
+          proximoPasso = agora + (roteiro.length ? 450 : 2200);
+        } else {
+          novoAjuste();
+          proximoPasso = agora + 900;            // mostra a seleção antes de mexer
+        }
+      }, 90);
+    }
   }
 
   /* ---------- 6. Conector de 68 pinos (SVG) ---------- */
