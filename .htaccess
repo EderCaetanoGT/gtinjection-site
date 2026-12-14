@@ -1,0 +1,9 @@
+# .htaccess — configuração do servidor (Apache da KingHost)
+# Faz o navegador sempre conferir se a página (index.html) mudou,
+# para o visitante ver as atualizações do site na hora, sem precisar limpar o cache.
+# CSS, JS e imagens já mudam de nome a cada versão (?v=...), então podem ficar guardados.
+<IfModule mod_headers.c>
+  <FilesMatch "\.(html|htm)$">
+    Header set Cache-Control "no-cache, must-revalidate"
+  </FilesMatch>
+</IfModule>
