@@ -1,0 +1,11 @@
+{
+    "versao":  "1.0.0",
+    "data":  "2026-12-13",
+    "arquivo":  "GTmanager_Setup_1.0.0.exe",
+    "sha256":  "415aff41b30053c34ed84d2b702fb89061d94491d82f77fdd42ed3f60c74bcf4",
+    "tamanho":  2985027,
+    "novidades":  [
+                      "Primeira versão com atualização automática pelo site.",
+                      "Acesso remoto: compartilhar a ECU com um tuner (teste)."
+                  ]
+}

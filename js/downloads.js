@@ -22,14 +22,17 @@ const DOWNLOADS = {
   gtmanager: [
     {
       versao: "1.0.0",
-      data: "2026-12-08",                         // formato ano-mês-dia
-      arquivo: "downloads/gtmanager/GTmanager_Setup_1.0.0.zip",
-      tamanho: "— MB",                             // preencher ao publicar
+      data: "2026-12-13",                         // formato ano-mês-dia
+      arquivo: "downloads/gtmanager/GTmanager_Setup_1.0.0.exe",   // instalador gerado pelo publicar-gtmanager.bat
+      tamanho: "2.8 MB",
       sistema: "Windows 10 / 11 (64 bits)",
       novidades: {
-        pt: ["Primeira versão pública."],
-        en: ["First public release."],
-        es: ["Primera versión pública."]
+        pt: ["Primeira versão com atualização automática pelo site.",
+             "Acesso remoto: compartilhar a ECU com um tuner (teste)."],
+        en: ["First version with automatic updates from the website.",
+             "Remote access: share the ECU with a tuner (beta)."],
+        es: ["Primera versión con actualización automática desde el sitio.",
+             "Acceso remoto: compartir la ECU con un tuner (prueba)."]
       }
     }
   ],
