@@ -1,0 +1,7 @@
+# Pasta bloqueada: ninguém abre estes arquivos pelo navegador
+<IfModule mod_authz_core.c>
+  Require all denied
+</IfModule>
+<IfModule !mod_authz_core.c>
+  Deny from all
+</IfModule>

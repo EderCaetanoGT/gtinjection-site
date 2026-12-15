@@ -1,0 +1,33 @@
+CONTADOR DE VISITAS E DOWNLOADS — O QUE FAZER UMA VEZ SÓ NA KINGHOST
+=====================================================================
+
+O código já está no site. Para ele começar a contar, falta:
+
+1) Criar o banco MySQL (no painel da KingHost)
+   - Anote: servidor (host), nome do banco, usuário e senha.
+   - As tabelas são criadas sozinhas no primeiro acesso.
+
+2) Preencher o arquivo de senhas
+   - Copie instalacao/gtinjection-config.modelo.php para o seu PC
+   - Renomeie para gtinjection-config.php
+   - Preencha banco, senha do painel, e-mail e senha do e-mail que envia
+
+3) Enviar o gtinjection-config.php pelo FTP da KingHost
+   - Para a pasta PRINCIPAL (onde aparece a pasta www), NÃO dentro da www.
+   - Assim ninguém acessa pelo navegador e a publicação via Git não apaga.
+
+4) Testar
+   - Abra https://gtinjection.com.br/painel/ e entre com a senha do painel
+   - Clique em "Enviar o relatório de ontem agora" e confira o e-mail
+
+COMO FUNCIONA
+- Visitas: js/contador.js avisa o visita.php quando alguém abre o site.
+  Sem cookie e sem guardar IP (só um código anônimo por dia).
+- Downloads: o .htaccess passa todo arquivo da pasta downloads/ pelo
+  baixar.php, que conta e entrega o arquivo. Os links não mudam.
+- E-mail diário: no primeiro acesso ao site depois da meia-noite,
+  o resumo do dia anterior é enviado para o e-mail do config.
+- Painel: https://gtinjection.com.br/painel/ (com senha).
+
+GTmanager: para o painel separar as atualizações automáticas, o
+GTmanager deve mandar "GTmanager" no User-Agent ao baixar o instalador.

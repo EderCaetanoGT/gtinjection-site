@@ -7,3 +7,16 @@
     Header set Cache-Control "no-cache, must-revalidate"
   </FilesMatch>
 </IfModule>
+
+# ---------------------------------------------------------------------
+# CONTADOR DE DOWNLOADS
+# Todo pedido de arquivo da pasta downloads/ passa antes pelo baixar.php,
+# que conta o download e depois manda para o arquivo com "?c=1".
+# Pedidos que já têm "?c=1" passam direto (o servidor entrega o arquivo).
+# O versao.json (consulta de versão do GTmanager) não é contado.
+# ---------------------------------------------------------------------
+<IfModule mod_rewrite.c>
+  RewriteEngine On
+  RewriteCond %{QUERY_STRING} !(^|&)c=1(&|$)
+  RewriteRule ^downloads/(.+\.(exe|gtfw|pdf|zip|rar|bin|hex|msi))$ baixar.php?f=$1 [L,NC,B,QSA]
+</IfModule>
