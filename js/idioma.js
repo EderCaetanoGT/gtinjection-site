@@ -25,7 +25,7 @@ const TEXTOS = {
     dest5: "Tela totalmente customizável",   // destaque do banner: tela customizável
     dest2: "Mapa de injeção 32 × 32 com 16 bits",
     dest3: "Ajustes com o motor funcionando",
-    dest4: "Atualização de firmware pelo USB",
+    dest4: "Atualização de firmware pelo GTmanager",
     ecuResumo: "Injeção e ignição programáveis com tela touch.",
     gtmResumo: "Software para Windows: mapas, ajustes e atualização.",
     saibaMais: "Saiba mais",
@@ -108,7 +108,7 @@ const TEXTOS = {
     dest5: "Fully customizable screen",   // destaque do banner: tela customizável
     dest2: "32 × 32 fuel map, 16-bit",
     dest3: "Tuning with the engine running",
-    dest4: "Firmware updates over USB",
+    dest4: "Firmware updates via GTmanager",
     ecuResumo: "Programmable injection and ignition with touchscreen.",
     gtmResumo: "Windows software: maps, tunes and updates.",
     saibaMais: "Learn more",
@@ -191,7 +191,7 @@ const TEXTOS = {
     dest5: "Pantalla totalmente personalizable",   // destaque do banner: tela customizável
     dest2: "Mapa de inyección 32 × 32 de 16 bits",
     dest3: "Ajustes con el motor en marcha",
-    dest4: "Actualización de firmware por USB",
+    dest4: "Actualización de firmware por GTmanager",
     ecuResumo: "Inyección y encendido programables con pantalla táctil.",
     gtmResumo: "Software para Windows: mapas, ajustes y actualización.",
     saibaMais: "Más información",
