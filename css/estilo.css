@@ -251,20 +251,44 @@ h1, h2, h3, h4 {
   box-shadow: 0 25px 60px rgba(0,0,0,.65), 0 0 0 1px rgba(255,255,255,.06);
 }
 /* ---------- Carrossel de fotos da ECU (topo do site) ----------
-   Todas as fotos ficam empilhadas no mesmo lugar; só a "ativa" aparece,
-   e a troca é feita com um esmaecimento suave (opacity). */
-.carrossel { position: relative; width: 100%; }
-.carrossel-fotos { display: grid; }
+   Todas as fotos ficam empilhadas no mesmo lugar; só a "ativa" aparece.
+   Na troca, uma faixa vermelha brilhante cruza a foto na diagonal
+   (como as faixas inclinadas das bordas do banner) revelando a nova foto. */
+.carrossel { position: relative; width: 100%; outline: none; }
+.carrossel-fotos { display: grid; position: relative; }
 .carrossel-foto {
   grid-area: 1 / 1;                 /* empilha todas na mesma célula */
-  opacity: 0; transition: opacity .6s ease;
+  opacity: 0;
   box-shadow: none;                 /* foto recortada: sem moldura retangular */
   filter: drop-shadow(0 25px 35px rgba(0,0,0,.7));
 }
-.carrossel-foto.ativa { opacity: 1; }
+.carrossel-foto.ativa, .carrossel-foto.sai { opacity: 1; z-index: 1; }   /* a que está saindo fica embaixo */
+.carrossel-foto.entra { opacity: 1; z-index: 2; animation: revelaDir 1.1s cubic-bezier(.65,0,.35,1) forwards; }
+.carrossel-foto.entra.volta { animation-name: revelaEsq; }              /* seta "anterior": varre ao contrário */
+/* recorte diagonal que vai crescendo e mostrando a nova foto */
+@keyframes revelaDir {
+  from { clip-path: polygon(-20% 0, -20% 0, -40% 100%, -40% 100%); }
+  to   { clip-path: polygon(-20% 0, 140% 0, 120% 100%, -40% 100%); }
+}
+@keyframes revelaEsq {
+  from { clip-path: polygon(140% 0, 140% 0, 120% 100%, 120% 100%); }
+  to   { clip-path: polygon(-20% 0, 140% 0, 120% 100%, -40% 100%); }
+}
+/* área da faixa: corta o que passar das bordas da foto */
+.carrossel-area-faixa { position: absolute; inset: 0; overflow: hidden; pointer-events: none; z-index: 3; }
+/* a faixa vermelha brilhante, inclinada no mesmo ângulo do recorte */
+.carrossel-faixa {
+  position: absolute; top: -5%; bottom: -5%; left: -30%; width: 7px;
+  background: var(--vermelho); transform: skewX(-16deg); opacity: 0;
+  box-shadow: 0 0 18px 6px rgba(225,6,0,.75), 0 0 50px 14px rgba(225,6,0,.35);
+}
+.carrossel-faixa.vai   { animation: faixaDir 1.1s cubic-bezier(.65,0,.35,1) forwards; }
+.carrossel-faixa.volta { animation: faixaEsq 1.1s cubic-bezier(.65,0,.35,1) forwards; }
+@keyframes faixaDir { 0% { left: -30%; opacity: 1; } 90% { opacity: 1; } 100% { left: 130%; opacity: 0; } }
+@keyframes faixaEsq { 0% { left: 130%; opacity: 1; } 90% { opacity: 1; } 100% { left: -30%; opacity: 0; } }
 /* setas redondas nas laterais; aparecem mais fortes ao passar o mouse */
 .carrossel-seta {
-  position: absolute; top: 50%; transform: translateY(-50%);
+  position: absolute; top: 50%; transform: translateY(-50%); z-index: 5; /* acima das fotos e da faixa */
   width: 44px; height: 44px; border-radius: 50%; border: 1px solid rgba(255,255,255,.25);
   background: rgba(0,0,0,.55); color: #fff; font-size: 2rem; line-height: 1;
   display: grid; place-items: center; padding: 0 0 4px; cursor: pointer;

@@ -334,28 +334,37 @@
   }
 
   /* ---------- 8. Carrossel de fotos da ECU ----------
-     Troca a foto sozinho a cada 5 segundos, para quando o mouse está em cima,
-     aceita setas, bolinhas, teclado (← →) e arrastar o dedo no celular. */
+     Troca a foto sozinho a cada 5 segundos com o efeito da faixa vermelha
+     (o desenho do efeito está no css/estilo.css). Para quando o mouse está
+     em cima e aceita setas, bolinhas, teclado (← →) e arrastar o dedo. */
   document.querySelectorAll("[data-carrossel]").forEach(carrossel => {
     const fotos = Array.from(carrossel.querySelectorAll(".carrossel-foto"));
     const areaPontos = carrossel.querySelector(".carrossel-pontos");
     if (fotos.length < 2) { carrossel.classList.add("sozinha"); return; }
 
-    let atual = 0, timer = null;
+    const DURACAO = 1150;   // tempo do efeito em ms (um pouco mais que a animação do CSS)
+    let atual = 0, timer = null, ocupado = false;
+
+    // cria a faixa vermelha por cima das fotos
+    const area = document.createElement("div");
+    area.className = "carrossel-area-faixa";
+    const faixa = document.createElement("div");
+    faixa.className = "carrossel-faixa";
+    area.appendChild(faixa);
+    carrossel.querySelector(".carrossel-fotos").appendChild(area);
 
     // cria uma bolinha para cada foto
     const pontos = fotos.map((_, i) => {
       const b = document.createElement("button");
       b.type = "button";
       b.setAttribute("aria-label", "Foto " + (i + 1));
-      b.addEventListener("click", () => { mostrar(i); reiniciar(); });
+      b.addEventListener("click", () => { irPara(i, i < atual); reiniciar(); });
       areaPontos.appendChild(b);
       return b;
     });
 
-    // mostra a foto de número i (volta ao começo depois da última)
-    function mostrar(i) {
-      atual = (i + fotos.length) % fotos.length;
+    // marca a foto ativa e a bolinha certa (sem efeito)
+    function marcar() {
       fotos.forEach((f, k) => {
         f.classList.toggle("ativa", k === atual);
         f.setAttribute("aria-hidden", k === atual ? "false" : "true");
@@ -363,21 +372,48 @@
       pontos.forEach((p, k) => p.classList.toggle("ativa", k === atual));
     }
 
-    // troca automática (desligada para quem pediu "reduzir movimento")
+    // vai para a foto i; "voltando" = true faz a faixa varrer da direita para a esquerda
+    function irPara(i, voltando) {
+      const prox = (i + fotos.length) % fotos.length;
+      if (prox === atual || ocupado) return;
+      // quem pediu "reduzir movimento" vê a troca direta, sem a faixa
+      if (semMovimento) { atual = prox; marcar(); return; }
+
+      ocupado = true;
+      const velha = fotos[atual], nova = fotos[prox];
+      velha.classList.remove("ativa"); velha.classList.add("sai");
+      nova.classList.toggle("volta", !!voltando);
+      nova.classList.add("entra");
+      // reinicia a animação da faixa (remove a classe, força o navegador a perceber e põe de novo)
+      faixa.classList.remove("vai", "volta"); void faixa.offsetWidth;
+      faixa.classList.add(voltando ? "volta" : "vai");
+      atual = prox;
+      pontos.forEach((p, k) => p.classList.toggle("ativa", k === atual));
+
+      // terminado o efeito, a nova vira a ativa e a velha some
+      setTimeout(() => {
+        velha.classList.remove("sai");
+        nova.classList.remove("entra", "volta");
+        marcar();
+        ocupado = false;
+      }, DURACAO);
+    }
+
+    // troca automática
     function parar() { clearInterval(timer); timer = null; }
     function reiniciar() {
       parar();
-      if (!semMovimento) timer = setInterval(() => mostrar(atual + 1), 5000);
+      if (!semMovimento) timer = setInterval(() => irPara(atual + 1, false), 5000);
     }
 
-    carrossel.querySelector(".carrossel-anterior").addEventListener("click", () => { mostrar(atual - 1); reiniciar(); });
-    carrossel.querySelector(".carrossel-proxima").addEventListener("click", () => { mostrar(atual + 1); reiniciar(); });
+    carrossel.querySelector(".carrossel-anterior").addEventListener("click", () => { irPara(atual - 1, true); reiniciar(); });
+    carrossel.querySelector(".carrossel-proxima").addEventListener("click", () => { irPara(atual + 1, false); reiniciar(); });
     carrossel.addEventListener("mouseenter", parar);
     carrossel.addEventListener("mouseleave", reiniciar);
     carrossel.tabIndex = 0;
     carrossel.addEventListener("keydown", ev => {
-      if (ev.key === "ArrowLeft")  { mostrar(atual - 1); reiniciar(); }
-      if (ev.key === "ArrowRight") { mostrar(atual + 1); reiniciar(); }
+      if (ev.key === "ArrowLeft")  { irPara(atual - 1, true);  reiniciar(); }
+      if (ev.key === "ArrowRight") { irPara(atual + 1, false); reiniciar(); }
     });
 
     // arrastar o dedo para o lado no celular
@@ -386,14 +422,14 @@
     carrossel.addEventListener("touchend", ev => {
       if (inicioX === null) return;
       const dx = ev.changedTouches[0].clientX - inicioX;
-      if (Math.abs(dx) > 40) { mostrar(atual + (dx < 0 ? 1 : -1)); reiniciar(); }
+      if (Math.abs(dx) > 40) { dx < 0 ? irPara(atual + 1, false) : irPara(atual - 1, true); reiniciar(); }
       inicioX = null;
     });
 
     // não fica trocando foto com a aba escondida
     document.addEventListener("visibilitychange", () => document.hidden ? parar() : reiniciar());
 
-    mostrar(0);
+    marcar();
     reiniciar();
   });
 
