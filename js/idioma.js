@@ -23,7 +23,8 @@ const TEXTOS = {
     ecuAria: "Ilustração da ECU GTinjection com a tela ligada",
     dest1: "Tela colorida sensível ao toque",
     dest5: "Tela totalmente customizável",   // destaque do banner: tela customizável
-    dest2: "Mapa de injeção simplificado (2D) e mapa de injeção completo (tabela 3D)",
+    dest2: "Mapa de injeção simplificado (2D) e completo (tabela 3D), com resolução de 1 µs",
+    dest6: "Mapa de ignição simplificado (2D) e completo (tabela 3D), com resolução de 0,1°",   // mapas de ignição (firmware: config_Ignicao[24] = 2D, 3D por MAP ou 3D por TPS)
     dest3: "Ajustes com o motor funcionando",
     dest4: "Atualização de firmware pelo GTmanager",
     ecuResumo: "Injeção e ignição programáveis com tela touch.",
@@ -45,6 +46,8 @@ const TEXTOS = {
     ecuDesc: "Módulo de injeção e ignição programável. Todos os ajustes — mapas, configuração de cilindros, bobinas e roda fônica — podem ser feitos com o motor em funcionamento, direto na tela da ECU ou pelo GTmanager.",
     fMapa: "Mapa de injeção",
     fMapaV: "32 × 32 pontos, 16 bits por ponto",
+    fMapaIgn: "Mapa de ignição",
+    fMapaIgnV: "2D por rotação ou 3D (rotação × MAP ou TPS), até 32 × 32 pontos",
     fResolucao: "Resolução do ajuste de injeção",
     fResolucaoV: "1 µs (0,001 ms)",
     fResIgn: "Resolução do ajuste de ignição",   // do firmware: tabelas de ignição em décimos de grau
@@ -109,7 +112,8 @@ const TEXTOS = {
     ecuAria: "Illustration of the GTinjection ECU with its screen on",
     dest1: "Color touchscreen",
     dest5: "Fully customizable screen",   // destaque do banner: tela customizável
-    dest2: "Simplified fuel map (2D) and full fuel map (3D table)",
+    dest2: "Simplified (2D) and full (3D table) fuel maps, 1 µs resolution",
+    dest6: "Simplified (2D) and full (3D table) ignition maps, 0.1° resolution",   // mapas de ignição (firmware: config_Ignicao[24] = 2D, 3D por MAP ou 3D por TPS)
     dest3: "Tuning with the engine running",
     dest4: "Firmware updates via GTmanager",
     ecuResumo: "Programmable injection and ignition with touchscreen.",
@@ -131,6 +135,8 @@ const TEXTOS = {
     ecuDesc: "Programmable injection and ignition module. Every setting — maps, cylinder layout, coils and trigger wheel — can be changed with the engine running, right on the ECU screen or in GTmanager.",
     fMapa: "Fuel map",
     fMapaV: "32 × 32 cells, 16 bits per cell",
+    fMapaIgn: "Ignition map",
+    fMapaIgnV: "2D by rpm or 3D (rpm × MAP or TPS), up to 32 × 32 cells",
     fResolucao: "Injection tuning resolution",
     fResolucaoV: "1 µs (0.001 ms)",
     fResIgn: "Ignition tuning resolution",
@@ -195,7 +201,8 @@ const TEXTOS = {
     ecuAria: "Ilustración de la ECU GTinjection con la pantalla encendida",
     dest1: "Pantalla a color táctil",
     dest5: "Pantalla totalmente personalizable",   // destaque do banner: tela customizável
-    dest2: "Mapa de inyección simplificado (2D) y mapa de inyección completo (tabla 3D)",
+    dest2: "Mapa de inyección simplificado (2D) y completo (tabla 3D), con resolución de 1 µs",
+    dest6: "Mapa de encendido simplificado (2D) y completo (tabla 3D), con resolución de 0,1°",   // mapas de ignição (firmware: config_Ignicao[24] = 2D, 3D por MAP ou 3D por TPS)
     dest3: "Ajustes con el motor en marcha",
     dest4: "Actualización de firmware por GTmanager",
     ecuResumo: "Inyección y encendido programables con pantalla táctil.",
@@ -217,6 +224,8 @@ const TEXTOS = {
     ecuDesc: "Módulo de inyección y encendido programable. Todos los ajustes — mapas, configuración de cilindros, bobinas y rueda fónica — se pueden hacer con el motor en marcha, directo en la pantalla de la ECU o en el GTmanager.",
     fMapa: "Mapa de inyección",
     fMapaV: "32 × 32 puntos, 16 bits por punto",
+    fMapaIgn: "Mapa de encendido",
+    fMapaIgnV: "2D por rpm o 3D (rpm × MAP o TPS), hasta 32 × 32 puntos",
     fResolucao: "Resolución del ajuste de inyección",
     fResolucaoV: "1 µs (0,001 ms)",
     fResIgn: "Resolución del ajuste de encendido",
@@ -324,7 +333,8 @@ function trocarIdioma(lang) {
    exatamente como estão escritas ("GT" maiúsculo, o resto minúsculo).
    --------------------------------------------------------------------- */
 function protegerNomes() {
-  const nomes = /(GTmanager|GTinjection)/;
+  // "µs" (microssegundo) também entra: em maiúsculas ele virava "MS", que parece milissegundo
+  const nomes = /(GTmanager|GTinjection|µs)/;
   const andador = document.createTreeWalker(document.body, NodeFilter.SHOW_TEXT, {
     acceptNode(no) {
       const pai = no.parentElement;
