@@ -328,7 +328,7 @@ h1, h2, h3, h4 {
 .ficha { margin: 0 0 2rem; }
 .ficha div { display: grid; grid-template-columns: 1fr 1.2fr; gap: 1rem; padding: .65rem 0; border-bottom: 1px solid #30343B; }
 .ficha dt { color: var(--texto-escuro-suave); }
-.ficha dd { margin: 0; font-weight: 600; }
+.ficha dd { margin: 0; font-weight: 600; white-space: pre-line; } /* pre-line: "\n" no texto vira quebra de linha */
 
 .lista { list-style: none; padding: 0; margin: 0 0 2rem; }
 .lista li { position: relative; padding: .4rem 0 .4rem 1.6rem; }
