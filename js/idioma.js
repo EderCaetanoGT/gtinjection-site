@@ -19,7 +19,7 @@ const TEXTOS = {
     bannerLinha: "ECU 68 pinos",
     bannerT1: "Injeção eletrônica",
     bannerT2: "programável",
-    bannerSub: "Ajuste completo em tempo real, com o motor funcionando. Projetada e fabricada no Brasil.",
+    bannerSub: "Ajuste completo em tempo real, com o motor funcionando.",
     ecuAria: "Ilustração da ECU GTinjection com a tela ligada",
     dest1: "Tela colorida sensível ao toque",
     dest5: "Tela totalmente customizável",   // destaque do banner: tela customizável
@@ -108,7 +108,7 @@ const TEXTOS = {
     bannerLinha: "68-pin ECU",
     bannerT1: "Programmable",
     bannerT2: "fuel injection",
-    bannerSub: "Full real-time tuning while the engine runs. Designed and built in Brazil.",
+    bannerSub: "Full real-time tuning while the engine runs.",
     ecuAria: "Illustration of the GTinjection ECU with its screen on",
     dest1: "Color touchscreen",
     dest5: "Fully customizable screen",   // destaque do banner: tela customizável
@@ -197,7 +197,7 @@ const TEXTOS = {
     bannerLinha: "ECU de 68 pines",
     bannerT1: "Inyección electrónica",
     bannerT2: "programable",
-    bannerSub: "Ajuste completo en tiempo real, con el motor en marcha. Diseñada y fabricada en Brasil.",
+    bannerSub: "Ajuste completo en tiempo real, con el motor en marcha.",
     ecuAria: "Ilustración de la ECU GTinjection con la pantalla encendida",
     dest1: "Pantalla a color táctil",
     dest5: "Pantalla totalmente personalizable",   // destaque do banner: tela customizável
