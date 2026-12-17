@@ -335,8 +335,10 @@
 
   /* ---------- 8. Carrossel de fotos da ECU ----------
      Troca a foto sozinho a cada 5 segundos com o efeito da faixa vermelha
-     (o desenho do efeito está no css/estilo.css). Para quando o mouse está
-     em cima e aceita setas, bolinhas, teclado (← →) e arrastar o dedo. */
+     (o desenho do efeito está no css/estilo.css). Aceita também setas,
+     bolinhas, teclado (← →) e arrastar o dedo.
+     Obs.: o carrossel troca sozinho mesmo com os "efeitos de animação"
+     desligados no Windows (muitos PCs vêm assim), senão ele ficaria parado. */
   document.querySelectorAll("[data-carrossel]").forEach(carrossel => {
     const fotos = Array.from(carrossel.querySelectorAll(".carrossel-foto"));
     const areaPontos = carrossel.querySelector(".carrossel-pontos");
@@ -376,9 +378,6 @@
     function irPara(i, voltando) {
       const prox = (i + fotos.length) % fotos.length;
       if (prox === atual || ocupado) return;
-      // quem pediu "reduzir movimento" vê a troca direta, sem a faixa
-      if (semMovimento) { atual = prox; marcar(); return; }
-
       ocupado = true;
       const velha = fotos[atual], nova = fotos[prox];
       velha.classList.remove("ativa"); velha.classList.add("sai");
@@ -403,13 +402,11 @@
     function parar() { clearInterval(timer); timer = null; }
     function reiniciar() {
       parar();
-      if (!semMovimento) timer = setInterval(() => irPara(atual + 1, false), 5000);
+      timer = setInterval(() => irPara(atual + 1, false), 5000);
     }
 
     carrossel.querySelector(".carrossel-anterior").addEventListener("click", () => { irPara(atual - 1, true); reiniciar(); });
     carrossel.querySelector(".carrossel-proxima").addEventListener("click", () => { irPara(atual + 1, false); reiniciar(); });
-    carrossel.addEventListener("mouseenter", parar);
-    carrossel.addEventListener("mouseleave", reiniciar);
     carrossel.tabIndex = 0;
     carrossel.addEventListener("keydown", ev => {
       if (ev.key === "ArrowLeft")  { irPara(atual - 1, true);  reiniciar(); }
