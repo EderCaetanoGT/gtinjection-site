@@ -556,3 +556,8 @@ h1, h2, h3, h4 {
   html { scroll-behavior: auto; }
   * { transition: none !important; }
 }
+
+/* Nomes das marcas sempre com a grafia certa ("GTmanager", "GTinjection"),
+   mesmo dentro de títulos e botões que ficam em maiúsculas.
+   O span é colocado pelo protegerNomes() do js/idioma.js. */
+.nome-marca { text-transform: none; }

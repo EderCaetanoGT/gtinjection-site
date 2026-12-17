@@ -310,6 +310,49 @@ function trocarIdioma(lang) {
 
   // Avisa os outros scripts (a lista de downloads precisa se refazer)
   document.dispatchEvent(new CustomEvent("idiomaTrocado", { detail: lang }));
+
+  // Depois de tudo montado (inclusive a lista de downloads), protege os nomes das marcas
+  protegerNomes();
+}
+
+/* ---------------------------------------------------------------------
+   Grafia das marcas: "GTmanager" e "GTinjection"
+   Títulos, botões, menu e destaques do site usam letras maiúsculas pelo CSS
+   (text-transform: uppercase), o que fazia aparecer "GTMANAGER".
+   Esta função procura esses nomes nos textos da página e coloca cada um
+   dentro de <span class="nome-marca">, que no CSS volta a mostrar as letras
+   exatamente como estão escritas ("GT" maiúsculo, o resto minúsculo).
+   --------------------------------------------------------------------- */
+function protegerNomes() {
+  const nomes = /(GTmanager|GTinjection)/;
+  const andador = document.createTreeWalker(document.body, NodeFilter.SHOW_TEXT, {
+    acceptNode(no) {
+      const pai = no.parentElement;
+      // pula textos já protegidos, scripts, estilos e campos de formulário
+      if (!pai || pai.closest(".nome-marca, script, style, textarea, option")) return NodeFilter.FILTER_REJECT;
+      return nomes.test(no.nodeValue) ? NodeFilter.FILTER_ACCEPT : NodeFilter.FILTER_REJECT;
+    }
+  });
+  // primeiro junta os textos, depois altera (alterar durante a busca atrapalha o andador)
+  const achados = [];
+  while (andador.nextNode()) achados.push(andador.currentNode);
+
+  achados.forEach(no => {
+    const pedacos = no.nodeValue.split(nomes);   // ex.: ["pelo ", "GTmanager", ""]
+    const novo = document.createDocumentFragment();
+    pedacos.forEach(p => {
+      if (!p) return;
+      if (nomes.test(p)) {
+        const span = document.createElement("span");
+        span.className = "nome-marca";
+        span.textContent = p;                     // textContent: nunca interpreta HTML
+        novo.appendChild(span);
+      } else {
+        novo.appendChild(document.createTextNode(p));
+      }
+    });
+    no.replaceWith(novo);
+  });
 }
 
 /* Descobre o idioma inicial: escolha salva > idioma do navegador > português */
