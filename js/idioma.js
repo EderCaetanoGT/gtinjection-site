@@ -23,7 +23,7 @@ const TEXTOS = {
     ecuAria: "Ilustração da ECU GTinjection com a tela ligada",
     dest1: "Tela colorida sensível ao toque",
     dest5: "Tela totalmente customizável",   // destaque do banner: tela customizável
-    dest2: "Mapa de injeção 32 × 32 com 16 bits",
+    dest2: "Mapa de injeção simplificado (2D) e mapa de injeção completo (tabela 3D)",
     dest3: "Ajustes com o motor funcionando",
     dest4: "Atualização de firmware pelo GTmanager",
     ecuResumo: "Injeção e ignição programáveis com tela touch.",
@@ -106,7 +106,7 @@ const TEXTOS = {
     ecuAria: "Illustration of the GTinjection ECU with its screen on",
     dest1: "Color touchscreen",
     dest5: "Fully customizable screen",   // destaque do banner: tela customizável
-    dest2: "32 × 32 fuel map, 16-bit",
+    dest2: "Simplified fuel map (2D) and full fuel map (3D table)",
     dest3: "Tuning with the engine running",
     dest4: "Firmware updates via GTmanager",
     ecuResumo: "Programmable injection and ignition with touchscreen.",
@@ -189,7 +189,7 @@ const TEXTOS = {
     ecuAria: "Ilustración de la ECU GTinjection con la pantalla encendida",
     dest1: "Pantalla a color táctil",
     dest5: "Pantalla totalmente personalizable",   // destaque do banner: tela customizável
-    dest2: "Mapa de inyección 32 × 32 de 16 bits",
+    dest2: "Mapa de inyección simplificado (2D) y mapa de inyección completo (tabla 3D)",
     dest3: "Ajustes con el motor en marcha",
     dest4: "Actualización de firmware por GTmanager",
     ecuResumo: "Inyección y encendido programables con pantalla táctil.",
