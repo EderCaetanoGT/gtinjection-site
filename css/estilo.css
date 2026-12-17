@@ -250,6 +250,40 @@ h1, h2, h3, h4 {
   display: block; width: 100%; height: auto; border-radius: 10px;
   box-shadow: 0 25px 60px rgba(0,0,0,.65), 0 0 0 1px rgba(255,255,255,.06);
 }
+/* ---------- Carrossel de fotos da ECU (topo do site) ----------
+   Todas as fotos ficam empilhadas no mesmo lugar; só a "ativa" aparece,
+   e a troca é feita com um esmaecimento suave (opacity). */
+.carrossel { position: relative; width: 100%; }
+.carrossel-fotos { display: grid; }
+.carrossel-foto {
+  grid-area: 1 / 1;                 /* empilha todas na mesma célula */
+  opacity: 0; transition: opacity .6s ease;
+  box-shadow: none;                 /* foto recortada: sem moldura retangular */
+  filter: drop-shadow(0 25px 35px rgba(0,0,0,.7));
+}
+.carrossel-foto.ativa { opacity: 1; }
+/* setas redondas nas laterais; aparecem mais fortes ao passar o mouse */
+.carrossel-seta {
+  position: absolute; top: 50%; transform: translateY(-50%);
+  width: 44px; height: 44px; border-radius: 50%; border: 1px solid rgba(255,255,255,.25);
+  background: rgba(0,0,0,.55); color: #fff; font-size: 2rem; line-height: 1;
+  display: grid; place-items: center; padding: 0 0 4px; cursor: pointer;
+  opacity: .55; transition: opacity .2s, background .2s;
+}
+.carrossel:hover .carrossel-seta, .carrossel-seta:focus-visible { opacity: 1; }
+.carrossel-seta:hover { background: var(--vermelho); border-color: var(--vermelho); }
+.carrossel-anterior { left: -8px; }
+.carrossel-proxima { right: -8px; }
+/* bolinhas embaixo da foto; a da foto atual fica vermelha e comprida */
+.carrossel-pontos { display: flex; justify-content: center; gap: 8px; margin-top: 1rem; }
+.carrossel-pontos button {
+  width: 10px; height: 10px; border-radius: 5px; border: 0; padding: 0; cursor: pointer;
+  background: rgba(255,255,255,.35); transition: width .3s, background .3s;
+}
+.carrossel-pontos button.ativa { width: 28px; background: var(--vermelho); }
+/* com uma foto só, não mostra setas nem bolinhas */
+.carrossel.sozinha .carrossel-seta, .carrossel.sozinha .carrossel-pontos { display: none; }
+
 /* no cartão de produto a foto real (retangular) também leva cantos arredondados */
 .cartao-foto:not(.cartao-print) { border-radius: 6px; filter: none; box-shadow: 0 14px 30px rgba(0,0,0,.6); }
 /* miniatura da ECU dentro do cartão */

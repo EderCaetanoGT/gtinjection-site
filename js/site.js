@@ -8,6 +8,7 @@
    5. Tabela de ignição do GTmanager (réplica animada da tela real)
    6. Conector de 68 pinos
    7. Ano no rodapé e idioma inicial
+   8. Carrossel de fotos da ECU no topo
 
    Quem pediu ao sistema "reduzir movimento" vê tudo parado.
    ===================================================================== */
@@ -331,6 +332,70 @@
     }
     requestAnimationFrame(onda);
   }
+
+  /* ---------- 8. Carrossel de fotos da ECU ----------
+     Troca a foto sozinho a cada 5 segundos, para quando o mouse está em cima,
+     aceita setas, bolinhas, teclado (← →) e arrastar o dedo no celular. */
+  document.querySelectorAll("[data-carrossel]").forEach(carrossel => {
+    const fotos = Array.from(carrossel.querySelectorAll(".carrossel-foto"));
+    const areaPontos = carrossel.querySelector(".carrossel-pontos");
+    if (fotos.length < 2) { carrossel.classList.add("sozinha"); return; }
+
+    let atual = 0, timer = null;
+
+    // cria uma bolinha para cada foto
+    const pontos = fotos.map((_, i) => {
+      const b = document.createElement("button");
+      b.type = "button";
+      b.setAttribute("aria-label", "Foto " + (i + 1));
+      b.addEventListener("click", () => { mostrar(i); reiniciar(); });
+      areaPontos.appendChild(b);
+      return b;
+    });
+
+    // mostra a foto de número i (volta ao começo depois da última)
+    function mostrar(i) {
+      atual = (i + fotos.length) % fotos.length;
+      fotos.forEach((f, k) => {
+        f.classList.toggle("ativa", k === atual);
+        f.setAttribute("aria-hidden", k === atual ? "false" : "true");
+      });
+      pontos.forEach((p, k) => p.classList.toggle("ativa", k === atual));
+    }
+
+    // troca automática (desligada para quem pediu "reduzir movimento")
+    function parar() { clearInterval(timer); timer = null; }
+    function reiniciar() {
+      parar();
+      if (!semMovimento) timer = setInterval(() => mostrar(atual + 1), 5000);
+    }
+
+    carrossel.querySelector(".carrossel-anterior").addEventListener("click", () => { mostrar(atual - 1); reiniciar(); });
+    carrossel.querySelector(".carrossel-proxima").addEventListener("click", () => { mostrar(atual + 1); reiniciar(); });
+    carrossel.addEventListener("mouseenter", parar);
+    carrossel.addEventListener("mouseleave", reiniciar);
+    carrossel.tabIndex = 0;
+    carrossel.addEventListener("keydown", ev => {
+      if (ev.key === "ArrowLeft")  { mostrar(atual - 1); reiniciar(); }
+      if (ev.key === "ArrowRight") { mostrar(atual + 1); reiniciar(); }
+    });
+
+    // arrastar o dedo para o lado no celular
+    let inicioX = null;
+    carrossel.addEventListener("touchstart", ev => { inicioX = ev.touches[0].clientX; }, { passive: true });
+    carrossel.addEventListener("touchend", ev => {
+      if (inicioX === null) return;
+      const dx = ev.changedTouches[0].clientX - inicioX;
+      if (Math.abs(dx) > 40) { mostrar(atual + (dx < 0 ? 1 : -1)); reiniciar(); }
+      inicioX = null;
+    });
+
+    // não fica trocando foto com a aba escondida
+    document.addEventListener("visibilitychange", () => document.hidden ? parar() : reiniciar());
+
+    mostrar(0);
+    reiniciar();
+  });
 
   /* ---------- 7. Ano no rodapé e idioma ---------- */
   document.getElementById("ano").textContent = new Date().getFullYear();
