@@ -56,7 +56,8 @@ const TEXTOS = {
     fTela: "Tela",
     fTelaV: "Colorida, sensível ao toque e totalmente customizável",
     fRecursos: "Recursos",
-    fRecursosV: "Funciona com distribuidor ou roda fônica (modelos predefinidos ou customizados)\nInjeção multiponto, semissequencial ou sequencial (a sequencial usa o sensor de fase)\nBoost controller (controle de pressão do turbo)\nGear controller (controle de marchas)\nControle de borboleta eletrônica\nDatalogger de 256 canais\nRede CAN\nAjustes por acesso remoto pelo GTmanager\nE muitas outras funcionalidades",
+    // "• " na frente de cada recurso separa um do outro; "\n" = nova linha
+    fRecursosV: "• Funciona com distribuidor ou roda fônica (modelos predefinidos ou customizados)\n• Injeção multiponto, semissequencial ou sequencial (a sequencial usa o sensor de fase)\n• Boost controller (controle de pressão do turbo)\n• Gear controller (controle de marchas)\n• Controle de borboleta eletrônica\n• Datalogger de 256 canais\n• Rede CAN\n• Ajustes por acesso remoto pelo GTmanager\n• E muitas outras funcionalidades",
     fConector: "Conector",
     // entradas e saídas conferidas no PinagemECU68Pinos.txt (conectores A e B)
     fConectorV: "68 pinos (2 conectores de 34)\n8 saídas de injetores\n8 saídas de ignição\n12 saídas digitais (liga/desliga ou PWM)\n12 entradas analógicas\n2 entradas de temperatura (motor e ar)\n12 entradas digitais\n4 entradas de sinal: rotação, fase e 2 de velocidade\nRede CAN\nSaída de 5 V para sensores",
@@ -148,7 +149,7 @@ const TEXTOS = {
     fTela: "Screen",
     fTelaV: "Color touchscreen, fully customizable",
     fRecursos: "Features",
-    fRecursosV: "Works with distributor or trigger wheel (preset or custom patterns)\nMulti-point, semi-sequential or sequential injection (sequential uses the cam phase sensor)\nBoost controller\nGear controller\nElectronic throttle control\n256-channel datalogger\nCAN bus\nRemote tuning through GTmanager\nAnd many more features",
+    fRecursosV: "• Works with distributor or trigger wheel (preset or custom patterns)\n• Multi-point, semi-sequential or sequential injection (sequential uses the cam phase sensor)\n• Boost controller\n• Gear controller\n• Electronic throttle control\n• 256-channel datalogger\n• CAN bus\n• Remote tuning through GTmanager\n• And many more features",
     fConector: "Connector",
     fConectorV: "68 pins (2 × 34-pin connectors)\n8 injector outputs\n8 ignition outputs\n12 digital outputs (on/off or PWM)\n12 analog inputs\n2 temperature inputs (engine and air)\n12 digital inputs\n4 signal inputs: rpm, cam phase and 2 speed\nCAN bus\n5 V sensor supply output",
     fUsb: "Connection",
@@ -239,7 +240,7 @@ const TEXTOS = {
     fTela: "Pantalla",
     fTelaV: "A color, táctil y totalmente personalizable",
     fRecursos: "Recursos",
-    fRecursosV: "Funciona con distribuidor o rueda fónica (modelos predefinidos o personalizados)\nInyección multipunto, semisecuencial o secuencial (la secuencial usa el sensor de fase)\nBoost controller (control de presión del turbo)\nGear controller (control de cambios)\nControl de mariposa electrónica\nDatalogger de 256 canales\nRed CAN\nAjustes por acceso remoto con GTmanager\nY muchas otras funciones",
+    fRecursosV: "• Funciona con distribuidor o rueda fónica (modelos predefinidos o personalizados)\n• Inyección multipunto, semisecuencial o secuencial (la secuencial usa el sensor de fase)\n• Boost controller (control de presión del turbo)\n• Gear controller (control de cambios)\n• Control de mariposa electrónica\n• Datalogger de 256 canales\n• Red CAN\n• Ajustes por acceso remoto con GTmanager\n• Y muchas otras funciones",
     fConector: "Conector",
     fConectorV: "68 pines (2 conectores de 34)\n8 salidas de inyectores\n8 salidas de encendido\n12 salidas digitales (encendido/apagado o PWM)\n12 entradas analógicas\n2 entradas de temperatura (motor y aire)\n12 entradas digitales\n4 entradas de señal: rpm, fase y 2 de velocidad\nRed CAN\nSalida de 5 V para sensores",
     fUsb: "Comunicación",
