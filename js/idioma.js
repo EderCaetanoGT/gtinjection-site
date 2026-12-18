@@ -30,6 +30,7 @@ const TEXTOS = {
     ecuResumo: "Injeção e ignição programáveis com tela touch.",
     gtmResumo: "Software para Windows: mapas, ajustes e atualização.",
     saibaMais: "Saiba mais",
+    facaDownload: "Faça já o seu download",   // chamada animada no cartão do GTmanager
     ecuLinha: "Injeção e ignição programáveis",
     querEcu: "Quero a minha",
     gtmLinha: "Software para Windows",
@@ -124,6 +125,7 @@ const TEXTOS = {
     ecuResumo: "Programmable injection and ignition with touchscreen.",
     gtmResumo: "Windows software: maps, tunes and updates.",
     saibaMais: "Learn more",
+    facaDownload: "Download it now",
     ecuLinha: "Programmable injection and ignition",
     querEcu: "Get yours",
     gtmLinha: "Windows software",
@@ -215,6 +217,7 @@ const TEXTOS = {
     ecuResumo: "Inyección y encendido programables con pantalla táctil.",
     gtmResumo: "Software para Windows: mapas, ajustes y actualización.",
     saibaMais: "Más información",
+    facaDownload: "Descárgalo ya",
     ecuLinha: "Inyección y encendido programables",
     querEcu: "Quiero la mía",
     gtmLinha: "Software para Windows",

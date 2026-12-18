@@ -36,7 +36,7 @@
 
   <!-- O "?v=" no fim dos arquivos abaixo é a versão. Ao trocar o número,
        o navegador é obrigado a baixar o arquivo novo em vez de usar a cópia guardada (cache). -->
-  <link rel="stylesheet" href="css/estilo.css?v=20261217n">
+  <link rel="stylesheet" href="css/estilo.css?v=20261217t">
 </head>
 <body>
 
@@ -164,7 +164,13 @@
               <img class="cartao-foto cartao-print" src="img/gtmanager-tela.webp?v=20261214c" alt="Tela do GTmanager com o mapa de injeção" loading="lazy">
             </div>
             <div class="cartao-texto">
-              <h3>GTmanager</h3>
+              <!-- Título + chamada animada para baixar. O cartão inteiro já é um link
+                   (para a seção do GTmanager), e link dentro de link não é permitido,
+                   então a chamada é um <span> que o site.js faz levar aos Downloads. -->
+              <div class="cartao-titulo">
+                <h3>GTmanager</h3>
+                <span class="chamada-download" role="link" tabindex="0" data-ir="#downloads" data-i18n="facaDownload">Faça já o seu download</span>
+              </div>
               <p data-i18n="gtmResumo">Software para Windows: mapas, ajustes e atualização.</p>
               <span class="cartao-link" data-i18n="saibaMais">Saiba mais</span>
             </div>
@@ -351,8 +357,8 @@ Saída de 5 V para sensores</dd></div>
   </a>
 
   <script src="js/downloads.js?v=20261214c"></script>
-  <script src="js/idioma.js?v=20261217s"></script>
-  <script src="js/site.js?v=20261217d"></script>
+  <script src="js/idioma.js?v=20261217t"></script>
+  <script src="js/site.js?v=20261217t"></script>
   <!-- contador de visitas (anônimo, sem cookie) -->
   <script src="js/contador.js?v=20261215a"></script>
 </body>

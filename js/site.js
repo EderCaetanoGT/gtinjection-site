@@ -430,6 +430,21 @@
     reiniciar();
   });
 
+  /* ---------- 9. Chamadas que levam a outra parte da página ----------
+     Ex.: "Faça já o seu download" no cartão do GTmanager. O cartão inteiro é um
+     link; aqui o clique na chamada é "segurado" para ir aos Downloads em vez disso. */
+  document.querySelectorAll("[data-ir]").forEach(el => {
+    function ir(ev) {
+      ev.preventDefault();          // não deixa o link do cartão agir
+      ev.stopPropagation();
+      const alvo = document.querySelector(el.dataset.ir);
+      if (alvo) alvo.scrollIntoView({ behavior: semMovimento ? "auto" : "smooth" });
+      history.replaceState(null, "", el.dataset.ir);   // deixa o endereço com #downloads
+    }
+    el.addEventListener("click", ir);
+    el.addEventListener("keydown", ev => { if (ev.key === "Enter" || ev.key === " ") ir(ev); });
+  });
+
   /* ---------- 7. Ano no rodapé e idioma ---------- */
   document.getElementById("ano").textContent = new Date().getFullYear();
   document.addEventListener("idiomaTrocado", montarDownloads);
