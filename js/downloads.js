@@ -21,18 +21,27 @@ const DOWNLOADS = {
      A primeira da lista é a versão atual. */
   gtmanager: [
     {
-      versao: "1.0.0",
-      data: "2026-12-13",                         // formato ano-mês-dia
-      arquivo: "downloads/gtmanager/GTmanager_Setup_1.0.0.exe",   // instalador gerado pelo publicar-gtmanager.bat
-      tamanho: "2.8 MB",
+      versao: "1.5.0",
+      data: "2026-12-28",                         // formato ano-mês-dia
+      arquivo: "downloads/gtmanager/GTmanager_Setup_1.5.0.exe",   // instalador gerado pelo publicar-gtmanager.bat
+      tamanho: "2.9 MB",
       sistema: "Windows 10 / 11 (64 bits)",
       novidades: {
-        pt: ["Primeira versão com atualização automática pelo site.",
-             "Acesso remoto: compartilhar a ECU com um tuner (teste)."],
-        en: ["First version with automatic updates from the website.",
-             "Remote access: share the ECU with a tuner (beta)."],
-        es: ["Primera versión con actualización automática desde el sitio.",
-             "Acceso remoto: compartir la ECU con un tuner (prueba)."]
+        pt: ["Página Saídas: configuração pela cor do fio.",
+             "Potência estimada do motor e nova janela Motor ao vivo.",
+             "Sensor de etanol, com mostradores de etanol.",
+             "Data Logger: opção Selecionar todos e melhorias no modo ao vivo.",
+             "Melhorias visuais e no acesso remoto."],
+        en: ["Outputs page: setup by wire color.",
+             "Estimated engine power and new Live engine window.",
+             "Ethanol sensor, with ethanol gauges.",
+             "Data Logger: Select all option and live mode improvements.",
+             "Visual and remote access improvements."],
+        es: ["Página Salidas: configuración por el color del cable.",
+             "Potencia estimada del motor y nueva ventana Motor en vivo.",
+             "Sensor de etanol, con indicadores de etanol.",
+             "Data Logger: opción Seleccionar todo y mejoras en el modo en vivo.",
+             "Mejoras visuales y en el acceso remoto."]
       }
     }
   ],

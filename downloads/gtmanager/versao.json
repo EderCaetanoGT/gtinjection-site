@@ -1,11 +1,14 @@
 {
-    "versao":  "1.0.0",
-    "data":  "2026-12-13",
-    "arquivo":  "GTmanager_Setup_1.0.0.exe",
-    "sha256":  "415aff41b30053c34ed84d2b702fb89061d94491d82f77fdd42ed3f60c74bcf4",
-    "tamanho":  2985027,
-    "novidades":  [
-                      "Primeira versão com atualização automática pelo site.",
-                      "Acesso remoto: compartilhar a ECU com um tuner (teste)."
-                  ]
+    "versao": "1.5.0",
+    "data": "2026-12-28",
+    "arquivo": "GTmanager_Setup_1.5.0.exe",
+    "sha256": "239f68bb86052b6a34f1b3d52efb6b374d5fb9d938dd4789b8727379306e07ce",
+    "tamanho": 3082414,
+    "novidades": [
+        "Página Saídas: configuração pela cor do fio.",
+        "Potência estimada do motor e nova janela Motor ao vivo.",
+        "Sensor de etanol, com mostradores de etanol.",
+        "Data Logger: opção Selecionar todos e melhorias no modo ao vivo.",
+        "Melhorias visuais e no acesso remoto."
+    ]
 }
