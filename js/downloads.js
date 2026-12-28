@@ -56,15 +56,15 @@ const DOWNLOADS = {
      em "Versões anteriores". */
   firmwares: [
     {
-      versao: "1.0.0",
-      data: "2026-12-08",
-      arquivo: "downloads/firmware/ECU68_Firmware_1.0.0.gtfw",
-      tamanho: "— MB",
-      gtmanagerMinimo: "1.0.0",                    // versão mínima do GTmanager para gravar este firmware
+      versao: "1.32.0",
+      data: "2026-12-28",
+      arquivo: "downloads/firmware/ECU68_Firmware_1.32.0.gtfw",   // pacote criptografado e assinado (gerado pelo GT_Empacotador)
+      tamanho: "5.9 MB",
+      gtmanagerMinimo: "1.5.0",                    // versão mínima do GTmanager para gravar este firmware
       novidades: {
-        pt: ["Versão inicial."],
-        en: ["Initial release."],
-        es: ["Versión inicial."]
+        pt: ["Melhorias e correções gerais."],
+        en: ["General improvements and fixes."],
+        es: ["Mejoras y correcciones generales."]
       }
     }
   ],
