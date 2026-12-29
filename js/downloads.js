@@ -72,6 +72,10 @@ const DOWNLOADS = {
   /* ---------- Manuais (PDF) ----------
      titulo em 3 idiomas; o arquivo pode ser um só ou um por idioma. */
   manuais: [
+    /* MANUAIS RETIRADOS DO SITE (29/12/2026) ATÉ AS CORREÇÕES.
+       Com a lista vazia, o bloco "Manuais e diagramas" some da página.
+       Para voltar, tire os itens abaixo do comentário:
+
     {
       titulo: { pt: "Manual de instalação da ECU", en: "ECU installation manual", es: "Manual de instalación de la ECU" },
       arquivo: "downloads/manuais/Manual_Instalacao_ECU68.pdf",
@@ -87,5 +91,6 @@ const DOWNLOADS = {
       arquivo: "downloads/manuais/Diagrama_Ligacao_ECU68.pdf",
       tamanho: "— MB"
     }
+    */
   ]
 };

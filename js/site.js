@@ -72,7 +72,12 @@
       ? fwAntigos.map(fw => linhaArquivo(fw, `${t("versao")} ${fw.versao}`, req(fw), false)).join("")
       : `<p class="vazio">${seguro(t("semAnteriores"))}</p>`;
 
-    document.getElementById("listaManuais").innerHTML = DOWNLOADS.manuais
+    // Manuais: se a lista estiver vazia (manuais retirados para correção),
+    // esconde o bloco inteiro "Manuais e diagramas" para não ficar um título sem nada embaixo
+    const manuais = DOWNLOADS.manuais || [];
+    const blocoManuais = document.getElementById("blocoManuais");
+    if (blocoManuais) blocoManuais.hidden = manuais.length === 0;
+    document.getElementById("listaManuais").innerHTML = manuais
       .map(m => linhaArquivo(m, m.titulo[idiomaAtual] || m.titulo.pt, "PDF", false)).join("");
   }
 
