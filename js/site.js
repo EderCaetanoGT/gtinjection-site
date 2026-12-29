@@ -73,12 +73,11 @@
       : `<p class="vazio">${seguro(t("semAnteriores"))}</p>`;
 
     // Manuais: se a lista estiver vazia (manuais retirados para correção),
-    // esconde o bloco inteiro "Manuais e diagramas" para não ficar um título sem nada embaixo
+    // mostra o aviso "Em breve os manuais estarão para download" no lugar dos arquivos
     const manuais = DOWNLOADS.manuais || [];
-    const blocoManuais = document.getElementById("blocoManuais");
-    if (blocoManuais) blocoManuais.hidden = manuais.length === 0;
-    document.getElementById("listaManuais").innerHTML = manuais
-      .map(m => linhaArquivo(m, m.titulo[idiomaAtual] || m.titulo.pt, "PDF", false)).join("");
+    document.getElementById("listaManuais").innerHTML = manuais.length
+      ? manuais.map(m => linhaArquivo(m, m.titulo[idiomaAtual] || m.titulo.pt, "PDF", false)).join("")
+      : `<p class="vazio">${seguro(t("manuaisEmBreve"))}</p>`;
   }
 
   /* ---------- 3. Faíscas no banner ----------

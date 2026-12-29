@@ -73,7 +73,7 @@ const DOWNLOADS = {
      titulo em 3 idiomas; o arquivo pode ser um só ou um por idioma. */
   manuais: [
     /* MANUAIS RETIRADOS DO SITE (29/12/2026) ATÉ AS CORREÇÕES.
-       Com a lista vazia, o bloco "Manuais e diagramas" some da página.
+       Com a lista vazia, a página mostra o aviso "Em breve os manuais estarão para download".
        Para voltar, tire os itens abaixo do comentário:
 
     {
